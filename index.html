@@ -620,6 +620,280 @@ a{color:inherit;text-decoration:none}
 .foot-note{font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.04em}
 
 /* =========================================================
+   v0.3 — VTuber 카테고리 & 미디어 (사진·영상·움짤)
+   ========================================================= */
+:root{
+  --violet:#8b5cf6;
+  --violet-deep:#6b34e8;
+  --violet-soft:#f2ebff;
+  --night:#171021;
+}
+.main-nav .nav-vtuber{color:var(--violet-deep)}
+.main-nav .nav-vtuber:hover{background:var(--violet-soft)}
+.tab[data-cat="vtuber"][aria-selected="true"]{background:var(--violet-soft);border-color:#d9c8ff;color:var(--violet-deep)}
+.badge-vtuber{color:#5b2fd6;background:var(--violet-soft);border:1.5px solid #dccbff}
+.post[data-cat="vtuber"]{--cat:var(--violet);--cat-soft:var(--violet-soft)}
+.avatar.a5{background:linear-gradient(140deg,#b18cff,#8b5cf6);box-shadow:0 0 0 1.5px #ddccff}
+
+/* ---------- 카테고리 배너 (버튜버 탭) ---------- */
+.cat-banner{
+  position:relative;border-radius:24px;overflow:hidden;margin-bottom:16px;
+  border:1.5px solid #2b2142;background:#120d1c;color:#fff;
+  min-height:158px;display:flex;align-items:flex-end;padding:20px 22px;
+  box-shadow:0 18px 34px -30px rgba(23,16,33,.9),0 4px 0 rgba(36,31,46,.06);
+}
+.cat-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.cat-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,9,26,.92),rgba(15,9,26,.45) 52%,rgba(15,9,26,.1))}
+.cat-banner .cb-in{position:relative;z-index:2;max-width:560px}
+.cat-banner .cb-kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:#d8c7ff;border:1.5px solid rgba(216,199,255,.45);border-radius:999px;padding:4px 10px;background:rgba(23,16,33,.5)}
+.cat-banner .cb-kicker i{width:6px;height:6px;border-radius:50%;background:#b18cff;animation:pulse 1.6s infinite}
+.cat-banner h3{margin:10px 0 6px;font-size:21px;font-weight:900;letter-spacing:-.04em}
+.cat-banner p{margin:0;font-size:12px;line-height:1.75;color:#cdc2e4;max-width:480px}
+.cat-banner .cb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.cat-banner .cb-chips span{font-size:10.5px;font-weight:800;color:#efe8ff;background:rgba(139,92,246,.28);border:1px solid rgba(216,199,255,.32);border-radius:999px;padding:4px 9px}
+
+/* ---------- 미디어 라운지 ---------- */
+.lounge{position:relative;z-index:1;padding:44px 0 6px}
+.lounge-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.lounge-head .lh-txt{max-width:600px}
+.lounge-head h2{margin:14px 0 0;font-size:clamp(24px,3.2vw,33px);font-weight:900;letter-spacing:-.05em;line-height:1.25}
+.lounge-head h2 .hl{background:linear-gradient(180deg,transparent 58%,#e6dbff 58%,#d9c8ff 94%,transparent 94%);padding:0 5px}
+.lounge-head p{margin:11px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted)}
+.lounge-head p b{color:var(--violet-deep)}
+.lounge-tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1.5px solid var(--line-2);box-shadow:0 3px 0 rgba(36,31,46,.05);flex:0 0 auto}
+.lounge-tabs button{font-size:12.5px;font-weight:800;color:var(--muted);padding:9px 15px;border-radius:999px;transition:.18s;white-space:nowrap}
+.lounge-tabs button:hover{color:var(--ink)}
+.lounge-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;transform:rotate(-1deg)}
+.lounge-panel{display:none}
+.lounge-panel.active{display:block;animation:fadeUp .32s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lounge-card{border:1.5px solid var(--line);border-radius:28px;background:linear-gradient(160deg,#fffdf9,#fff6ec);padding:18px;box-shadow:0 4px 0 rgba(36,31,46,.05);position:relative}
+
+/* 영상관 */
+.video-top{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.feature-card{position:relative;border-radius:22px;overflow:hidden;background:var(--night);border:1.5px solid #2a2140;display:flex;flex-direction:column}
+.feature-card .yt-frame{aspect-ratio:16/9;position:relative;background:#000}
+.feature-card .fc-body{padding:13px 16px 15px;color:#fff}
+.feature-card .fc-body .fc-kicker{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#e9b9ff;background:rgba(139,92,246,.22);border:1px solid rgba(216,199,255,.3);border-radius:999px;padding:3px 8px}
+.feature-card .fc-body h3{margin:9px 0 5px;font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.42}
+.feature-card .fc-body p{margin:0;font-size:11.5px;line-height:1.75;color:#bdb0d6}
+.feature-card .fc-body .fc-ch{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:10.5px;color:#9c8fba;font-family:var(--mono)}
+.video-side{display:flex;flex-direction:column;gap:10px}
+.video-side .vs-title{font-size:11px;font-weight:900;color:var(--violet-deep);display:flex;align-items:center;gap:6px}
+.video-side .vs-title span{font-family:var(--mono);font-size:9px;color:var(--muted-2);letter-spacing:.1em}
+.vs-list{display:flex;flex-direction:column;gap:9px}
+.vs-item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:7px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:.18s}
+.vs-item:hover{border-color:#d9c8ff;transform:translateY(-2px);box-shadow:0 8px 18px -16px rgba(107,52,232,.9)}
+.vs-thumb{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:16/9;background:#1a1424}
+.vs-thumb img{width:100%;height:100%;object-fit:cover}
+.vs-thumb .vs-play{position:absolute;inset:0;display:grid;place-items:center}
+.vs-thumb .vs-play i{width:26px;height:26px;border-radius:50%;background:rgba(255,92,122,.94);display:grid;place-items:center;font-size:9px;color:#fff;padding-left:2px}
+.vs-meta{min-width:0}
+.vs-meta b{display:block;font-size:11.8px;font-weight:800;color:var(--ink);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vs-meta span{display:block;font-size:10px;color:var(--muted-2);margin-top:4px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-filter{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 12px}
+.video-filter button{font-size:11.5px;font-weight:800;color:var(--muted);padding:7px 13px;border-radius:999px;border:1.5px dashed var(--line-2);background:#fff;transition:.18s}
+.video-filter button:hover{color:var(--ink);border-style:solid}
+.video-filter button[aria-pressed="true"]{color:#fff;background:var(--ink);border-style:solid;border-color:var(--ink)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.vcard{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;text-align:left;transition:.2s;box-shadow:0 3px 0 rgba(36,31,46,.04);display:flex;flex-direction:column}
+.vcard:hover{transform:translateY(-3px) rotate(-.5deg);border-color:#e0d2ff;box-shadow:0 20px 30px -28px rgba(107,52,232,.9),0 3px 0 rgba(36,31,246,.04)}
+.vcard .yt-frame{aspect-ratio:16/9}
+.vcard .vc-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.vcard .vc-cat{align-self:flex-start;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;padding:2px 7px;border-radius:6px;font-weight:700}
+.vcard .vc-cat.anime{color:#d6294f;background:#ffe8ee}
+.vcard .vc-cat.vtuber{color:#5b2fd6;background:var(--violet-soft)}
+.vcard .vc-cat.fashion{color:var(--mint-deep);background:var(--mint-soft)}
+.vcard .vc-t{font-size:12.3px;font-weight:800;color:var(--ink);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vcard .vc-ch{font-size:10px;color:var(--muted-2);font-family:var(--mono);margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 유튜브 라이트 플레이어 (공통) */
+.yt-lite{position:relative;display:block;width:100%;padding:0;border:0;background:#181322;cursor:pointer;line-height:0;overflow:hidden}
+.yt-lite img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.yt-lite:hover img{transform:scale(1.045)}
+.yt-lite .yt-play{position:absolute;inset:0;display:grid;place-items:center}
+.yt-lite .yt-play i{width:52px;height:52px;border-radius:50%;background:rgba(255,80,110,.95);box-shadow:0 12px 26px -10px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .2s}
+.yt-lite:hover .yt-play i{transform:scale(1.1) rotate(-4deg)}
+.yt-lite .yt-play svg{margin-left:3px}
+.yt-lite .yt-dur{position:absolute;right:9px;bottom:9px;font-family:var(--mono);font-size:9.5px;background:rgba(0,0,0,.74);color:#fff;padding:2px 6px;border-radius:6px;line-height:1.5;letter-spacing:.02em}
+.yt-lite .yt-flag{position:absolute;left:9px;top:9px;font-size:9.5px;font-weight:800;font-family:var(--mono);letter-spacing:.06em;background:rgba(139,92,246,.92);color:#fff;padding:3px 8px;border-radius:7px;line-height:1.5}
+.yt-lite .yt-flag.anime{background:rgba(255,92,122,.94)}
+.yt-lite .yt-flag.fashion{background:rgba(18,194,160,.95)}
+.yt-frame{position:relative;background:#000;overflow:hidden;line-height:0}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-frame .yt-loading{position:absolute;inset:0;display:grid;place-items:center;color:#a99dc4;font-family:var(--mono);font-size:10px;letter-spacing:.12em;background:#120d1c}
+
+/* 피드 안 미디어 */
+.post-media{margin:12px 0 3px}
+.post-media .yt-wrap{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#120d1c}
+.post-media .yt-wrap .yt-frame,.post-media .yt-wrap .yt-lite{aspect-ratio:16/9}
+.media-meta{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:10.5px;color:var(--muted-2);line-height:1.5}
+.media-meta b{color:var(--ink-2);font-weight:800;font-size:11px}
+.media-meta .mtag{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;color:var(--muted-2);background:#fff}
+.pimg{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff;cursor:zoom-in}
+.pimg img{width:100%;max-height:330px;object-fit:cover;transition:transform .55s}
+.pimg:hover img{transform:scale(1.035)}
+.pimg figcaption{display:flex;align-items:center;gap:7px;padding:9px 12px;font-size:10.8px;color:var(--muted-2);background:#fffdf8;border-top:1.5px dashed var(--line);line-height:1.5}
+.pimg figcaption b{color:var(--ink-2);font-weight:800}
+.pimg .zoom{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.86);display:grid;place-items:center;font-size:12px;color:var(--ink-2);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.mo-inline{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);position:relative;background:#fff;cursor:default}
+.mo-inline .mo-scene{height:132px}
+.mo-inline .mo-cap{display:flex;align-items:center;gap:7px;padding:8px 12px;font-size:10.8px;color:var(--muted-2);border-top:1.5px dashed var(--line);background:#fffdf8}
+.mo-inline .mo-cap b{color:var(--ink-2);font-weight:800;font-size:11px}
+/* 19+ 안전 아이콘 카드 */
+.safe-card{border:1.5px dashed #ffc2ba;border-radius:16px;padding:13px 15px;background:linear-gradient(150deg,#fff8f6,#fff1ee);display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px}
+.safe-card .sc-ic{width:38px;height:38px;border-radius:12px;background:#fff;border:1.5px solid #ffc9c1;display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.safe-card .sc-tx b{display:block;font-size:11.8px;font-weight:900;color:#b32b21;margin-bottom:3px}
+.safe-card .sc-tx span{font-size:10.8px;line-height:1.65;color:#8a5a54}
+
+/* ---------- 움짤 정류장 (CSS 루프 모션) ---------- */
+.motion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:13px}
+.mo-card{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(36,31,46,.04);transition:transform .25s,box-shadow .25s,border-color .25s}
+.mo-card:hover{transform:translateY(-3px) rotate(-.6deg);border-color:#e4d6ff;box-shadow:0 22px 32px -30px rgba(84,52,24,.9),0 3px 0 rgba(36,31,46,.05)}
+.mo-scene{position:relative;height:154px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.mo-label{display:flex;align-items:center;gap:7px;padding:10px 12px;border-top:1.5px solid var(--line);background:#fffdf8}
+.mo-label b{font-size:11.8px;font-weight:800;color:var(--ink);line-height:1.3}
+.mo-label span{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--muted-2);border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;white-space:nowrap}
+/* 1. 둥실둥실 */
+.mo-bob{background:radial-gradient(circle at 50% 30%,#fff4d6,#ffe6ef 70%)}
+.mo-bob .mo-blob{width:66px;height:62px;border-radius:50% 50% 46% 46%;background:linear-gradient(160deg,#ffb3c7,#ff7d9c 60%,#ff5c7a);position:relative;animation:moBob 2.6s ease-in-out infinite;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.mo-bob .mo-blob i{position:absolute;top:24px;width:7px;height:9px;border-radius:50%;background:#3a2430;animation:moBlink 3.4s infinite}
+.mo-bob .mo-blob i:first-child{left:18px}
+.mo-bob .mo-blob i:last-child{right:18px}
+.mo-bob .mo-blob::after{content:"";position:absolute;left:50%;top:38px;width:14px;height:7px;margin-left:-7px;border-bottom:3px solid #3a2430;border-radius:0 0 10px 10px}
+.mo-bob .mo-shadow{position:absolute;bottom:32px;width:52px;height:9px;border-radius:50%;background:rgba(120,60,80,.16);filter:blur(1px);animation:moShadow 2.6s ease-in-out infinite}
+.mo-bob .mo-spark{position:absolute;color:#ffb03c;font-size:15px;animation:moTwinkle 2.2s ease-in-out infinite}
+.mo-bob .mo-spark.s1{left:22%;top:26%}
+.mo-bob .mo-spark.s2{right:24%;top:36%;animation-delay:.5s;color:#8b5cf6;font-size:12px}
+.mo-bob .mo-spark.s3{right:32%;bottom:26%;animation-delay:1s;color:#12c2a0;font-size:17px}
+@keyframes moBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes moShadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.78);opacity:.55}}
+@keyframes moBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes moTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+/* 2. 네온 사인 */
+.mo-neon{background:linear-gradient(160deg,#150f22,#241638 70%,#120c1c)}
+.mo-neon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(90deg,rgba(139,92,246,.22) 0 1px,transparent 1px 26px),repeating-linear-gradient(0deg,rgba(139,92,246,.16) 0 1px,transparent 1px 18px);transform:perspective(80px) rotateX(58deg);transform-origin:bottom;opacity:.7}
+.mo-neon .mo-nsign{font-family:var(--mono);font-weight:800;font-size:17px;letter-spacing:.22em;color:#fff;position:relative;z-index:2;text-shadow:0 0 6px #c4a6ff,0 0 18px #8b5cf6,0 0 38px #6b34e8;animation:moFlicker 3.6s infinite}
+.mo-neon .mo-nsub{position:absolute;bottom:20px;font-family:var(--mono);font-size:8.5px;letter-spacing:.28em;color:#b18cff;z-index:2;animation:moFlicker 3.6s infinite .4s}
+@keyframes moFlicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+/* 3. 심쿵 하트 */
+.mo-hearts{background:linear-gradient(170deg,#fff0f5,#ffe3ec 60%,#ffd9e6)}
+.mo-hearts .mo-bubble{position:relative;z-index:2;background:#fff;border:2px solid #ffc2d2;border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:11px;font-weight:800;color:#d6294f;box-shadow:0 8px 18px -14px rgba(214,41,79,.9)}
+.mo-hearts .mo-h{position:absolute;bottom:22px;font-size:15px;animation:moHeartUp 3.4s linear infinite;opacity:0}
+@keyframes moHeartUp{0%{transform:translateY(10px) scale(.5);opacity:0}18%{opacity:1}70%{opacity:1}100%{transform:translateY(-95px) scale(1.15) rotate(var(--r,10deg));opacity:0}}
+/* 4. 별빛 샤워 */
+.mo-stars{background:linear-gradient(180deg,#1c1430,#2a1c46 60%,#392a5c)}
+.mo-stars .mo-moon{position:absolute;right:26px;top:22px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e0,#ffe9a3 70%,#ffd36a);box-shadow:0 0 26px rgba(255,214,120,.65)}
+.mo-stars .mo-st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:moStarFall linear infinite;box-shadow:0 0 6px rgba(255,255,255,.9)}
+@keyframes moStarFall{0%{transform:translate3d(0,-14px,0);opacity:0}12%{opacity:1}100%{transform:translate3d(-18px,150px,0);opacity:0}}
+/* 5. 픽셀 댄스 */
+.mo-pixel{background:linear-gradient(180deg,#1b1330,#2b1d4a)}
+.mo-pixel .mo-eq{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 18px}
+.mo-pixel .mo-eq i{flex:1;max-width:12px;background:linear-gradient(180deg,#b18cff,#6b34e8);border-radius:3px 3px 0 0;animation:moEq 1.1s ease-in-out infinite;height:14px}
+@keyframes moEq{0%,100%{height:10px;opacity:.7}50%{height:36px;opacity:1}}
+.mo-pixel .mo-inv{font-size:44px;position:relative;z-index:2;animation:moPixel 1.1s steps(2,end) infinite;filter:drop-shadow(0 8px 14px rgba(139,92,246,.7))}
+@keyframes moPixel{0%,100%{transform:translate(-6px,-4px) rotate(-6deg)}50%{transform:translate(6px,4px) rotate(6deg)}}
+/* 6. 글리치 */
+.mo-glitch{background:linear-gradient(140deg,#e9f7ff,#f3e8ff 55%,#ffe9f2)}
+.mo-glitch .mo-gt{position:relative;font-family:var(--mono);font-weight:800;font-size:16px;letter-spacing:.12em;color:#241f2e;z-index:2}
+.mo-glitch .mo-gt::before,.mo-glitch .mo-gt::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%}
+.mo-glitch .mo-gt::before{color:#ff2d6a;animation:moGlitchA 2.4s infinite steps(2,end)}
+.mo-glitch .mo-gt::after{color:#12c2a0;animation:moGlitchB 2.4s infinite steps(2,end)}
+@keyframes moGlitchA{0%,88%,100%{transform:none;opacity:0}90%{transform:translate(-3px,-2px);opacity:.85}94%{transform:translate(2px,1px);opacity:.7}}
+@keyframes moGlitchB{0%,89%,100%{transform:none;opacity:0}91%{transform:translate(3px,2px);opacity:.8}96%{transform:translate(-2px,-1px);opacity:.6}}
+.mo-glitch .mo-holo{position:absolute;inset:0;background:conic-gradient(from 0deg,#ff9ec7,#a7d8ff,#b7ffd9,#ffe6a7,#ff9ec7);opacity:.28;animation:moHolo 6s linear infinite}
+@keyframes moHolo{to{filter:hue-rotate(360deg)}}
+/* 7. LP 스핀 */
+.mo-lp{background:radial-gradient(circle at 50% 45%,#fff6e5,#ffe2c4 75%)}
+.mo-lp .mo-disc{width:88px;height:88px;border-radius:50%;background:conic-gradient(#241f2e 0 12deg,#332b40 12deg 24deg,#241f2e 24deg 36deg,#332b40 36deg 48deg,#241f2e 48deg 60deg,#332b40 60deg 72deg,#241f2e 72deg 84deg,#332b40 84deg 96deg,#241f2e 96deg);animation:moSpin 3.2s linear infinite;position:relative;box-shadow:0 10px 22px -12px rgba(36,31,46,.8)}
+.mo-lp .mo-disc::after{content:"";position:absolute;inset:31px;border-radius:50%;background:linear-gradient(140deg,#ff5c7a,#ffc93c)}
+.mo-lp .mo-disc::before{content:"";position:absolute;inset:41px;border-radius:50%;background:#241f2e;z-index:2}
+@keyframes moSpin{to{transform:rotate(360deg)}}
+.mo-lp .mo-arm{position:absolute;right:24px;top:26px;width:54px;height:3px;background:#8a7f96;border-radius:3px;transform-origin:right center;transform:rotate(28deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.mo-lp .mo-note{position:absolute;font-size:13px;color:#b07b2c;animation:moNote 3s ease-in-out infinite;opacity:0}
+@keyframes moNote{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-46px) rotate(12deg);opacity:0}}
+/* 8. 채팅 폭주 */
+.mo-chat{background:linear-gradient(170deg,#f6f1ff,#eee4ff)}
+.mo-chat .mo-cbar{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;gap:5px;padding:0 10px 8px;z-index:2}
+.mo-chat .mo-msg{align-self:flex-start;max-width:92%;font-size:9.5px;font-weight:700;color:#41385a;background:#fff;border:1.5px solid #e3d6ff;border-radius:10px 10px 10px 3px;padding:4px 8px;animation:moChatLoop 5.4s ease-in-out infinite}
+.mo-chat .mo-msg:nth-child(2n){align-self:flex-end;border-radius:10px 10px 3px 10px;background:#f0e9ff;border-color:#d9c8ff;color:#5b2fd6}
+@keyframes moChatLoop{0%{opacity:0;transform:translateY(9px)}10%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.mo-chat .mo-live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#d6294f;background:#fff;border:1.5px solid #ffc2d2;border-radius:999px;padding:2px 7px;z-index:3}
+.mo-chat .mo-live i{width:5px;height:5px;border-radius:50%;background:#ff5c7a;animation:pulse 1.4s infinite}
+@keyframes moChatIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 포토 월 ---------- */
+.photo-wall{columns:3;column-gap:13px}
+@media (max-width:900px){.photo-wall{columns:2}}
+@media (max-width:560px){.photo-wall{columns:1}}
+.photo-wall figure{break-inside:avoid;margin:0 0 13px;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:#fff;cursor:zoom-in;position:relative;box-shadow:0 3px 0 rgba(36,31,46,.04);transition:transform .22s,box-shadow .22s}
+.photo-wall figure:hover{transform:translateY(-3px);box-shadow:0 20px 30px -28px rgba(84,52,24,.9)}
+.photo-wall img{width:100%;display:block;transition:transform .6s}
+.photo-wall figure:hover img{transform:scale(1.04)}
+.photo-wall figcaption{display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:11px;color:var(--muted);line-height:1.45}
+.photo-wall figcaption b{font-weight:800;color:var(--ink-2)}
+.photo-wall figcaption span{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--muted-2);letter-spacing:.06em}
+
+/* ---------- 라이트박스 ---------- */
+#lightbox .modal-card{max-width:960px;padding:0;background:#0f0b16;border-color:#2b2238;overflow:hidden}
+#lightbox .lb-img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#0f0b16}
+#lightbox .lb-bar{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#181322;color:#fff}
+#lightbox .lb-bar b{font-size:12.5px;font-weight:800}
+#lightbox .lb-bar span{font-size:10.5px;color:#a99dc4}
+#lightbox .lb-nav{margin-left:auto;display:flex;gap:6px}
+#lightbox .lb-nav button{width:32px;height:32px;border-radius:10px;border:1.5px solid #3a2f4e;color:#d7cdea;display:grid;place-items:center;font-size:13px;transition:.16s}
+#lightbox .lb-nav button:hover{background:#2a2038;color:#fff}
+#lightbox .lb-close{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.9);color:#241f2e;display:grid;place-items:center;font-size:13px}
+
+/* ---------- 글쓰기 첨부 ---------- */
+.media-field{background:#fbf7ff;border:1.5px dashed #ddd0f6;border-radius:16px;padding:13px 14px}
+.media-field label{color:#5b2fd6}
+.media-field input[type=text]{background:#fff}
+.media-preview{display:none;margin-top:9px;border:1.5px solid #e4d8fa;border-radius:12px;padding:8px;background:#fff;gap:10px;align-items:center}
+.media-preview.show{display:flex}
+.media-preview img{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#f3eefc}
+.media-preview .pv-tx{min-width:0;font-size:10.8px;line-height:1.55;color:var(--muted)}
+.media-preview .pv-tx b{display:block;font-size:11.5px;color:var(--ink);font-weight:800;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-preview .pv-x{margin-left:auto;width:26px;height:26px;border-radius:8px;border:1.5px solid #e4d8fa;color:var(--muted);display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+.motion-picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.motion-picker .mp-label{font-size:10.5px;font-weight:800;color:#5b2fd6;margin-right:2px}
+.motion-picker button{font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1.5px dashed #ddd0f6;color:var(--muted);background:#fff;transition:.16s}
+.motion-picker button:hover{color:var(--violet-deep);border-style:solid}
+.motion-picker button[aria-pressed="true"]{border-style:solid;border-color:var(--violet);color:var(--violet-deep);background:var(--violet-soft)}
+
+/* 사이드 미디어 픽 */
+.media-pick{border-color:#e4d8fa;background:linear-gradient(160deg,#fbf7ff,#f3ecff)}
+.media-pick .mo-scene{height:104px;border-radius:14px;overflow:hidden;border:1.5px solid #e4d8fa;margin-bottom:10px}
+.media-pick .mp-t{font-size:11.5px;font-weight:800;color:#3d2a6b;line-height:1.5}
+.media-pick .mp-s{font-size:10.5px;color:#7d6ba3;line-height:1.6;margin-top:3px}
+.media-pick .mp-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:900;color:var(--violet-deep)}
+
+@media (max-width:1080px){
+  .video-top{grid-template-columns:1fr}
+  .video-side .vs-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+}
+@media (max-width:900px){
+  .lounge{padding:30px 0 4px}
+  .video-side .vs-list{grid-template-columns:1fr}
+  .cat-banner{min-height:140px;padding:16px 18px}
+  .cat-banner h3{font-size:18px}
+}
+@media (max-width:640px){
+  .lounge-head{gap:12px}
+  .lounge-tabs{width:100%;justify-content:space-between}
+  .lounge-tabs button{flex:1;padding:8px 6px;font-size:11.5px;text-align:center}
+  .lounge-card{padding:12px;border-radius:22px}
+  .video-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .vcard .vc-t{font-size:11.2px}
+  .motion-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mo-scene{height:124px}
+  .mo-bob .mo-blob{width:54px;height:52px}
+  .photo-wall{columns:1}
+  .lounge-head p{font-size:11.8px}
+  .lounge-head h2{font-size:22px}
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width:1080px){
@@ -694,6 +968,8 @@ a{color:inherit;text-decoration:none}
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
       <a href="#feed">피드</a>
+      <button type="button" class="nav-vtuber" data-jump="vtuber">버튜버</button>
+      <a href="#media">미디어 라운지</a>
       <button type="button" class="nav-free" data-jump="free">자유게시판</button>
       <a href="#voteCard">최애 월드컵</a>
       <a href="#tagCard">인기 태그</a>
@@ -724,12 +1000,13 @@ a{color:inherit;text-decoration:none}
       <span class="eyebrow"><span class="live"></span>🛝 오늘도 개장 · 덕후 놀이터</span>
       <h1>덕질은 여기서,<br><span class="hl">맘껏 놀아요</span> <span class="hero-emoji">🎈</span></h1>
       <p class="lead">
-        애니·만화 신작 수다, 스트릿 코디, 그리고 <b>자유게시판</b>에서 새벽 감성 잡담까지.
+        애니·만화 신작 수다, <b>버튜버</b> 라이브 감상, 스트릿 코디, 그리고 자유게시판에서 새벽 감성 잡담까지.
+        공식 PV·커버곡은 미디어 라운지에서 바로 재생하고, 움짤은 직접 움직여 보세요.
         미끄럼틀 타듯 가볍게 들어와서 최애 자랑하고, 한 표 던지고, 툭 털고 가세요.
-        신발은 벗어도 되고 안 벗어도 됩니다.
       </p>
       <div class="hero-cta">
         <button class="btn btn-primary" type="button" data-open-write>오늘의 덕담 남기기 ✏️</button>
+        <a class="btn btn-ghost" href="#media">미디어 라운지 구경 →</a>
         <a class="btn btn-ghost" href="#voteCard">최애 월드컵 참전 →</a>
       </div>
       <div class="hero-note">
@@ -756,7 +1033,63 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="stat span2">
         <div class="stat-k">Hot Right Now</div>
-        <div class="stat-v"><b>#프리렌</b> · <b>#아메카지</b> · <b>#오늘의TMI</b> 태그가 지금 난리 났어요</div>
+        <div class="stat-v"><b>#이세계아이돌</b> · <b>#프리렌</b> · <b>#아메카지</b> 태그가 지금 난리 났어요</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEDIA LOUNGE ================= -->
+<section class="lounge" id="media" aria-labelledby="loungeTitle">
+  <div class="wrap">
+    <div class="lounge-head">
+      <div class="lh-txt">
+        <span class="eyebrow"><span class="live"></span>🎬 미디어 라운지 · 매일 갱신</span>
+        <h2 id="loungeTitle">공식 영상부터 <span class="hl">움짤</span>까지, 눈이 즐거운 놀이터</h2>
+        <p>
+          애니 PV, 버튜버 커버곡·MV, 패션 룩북을 <b>클릭 한 번에 재생</b>하고,
+          움짤 정류장에서는 CSS로 직접 움직이는 루프 모션을 감상해요.
+          포토 월 사진은 누르면 크게 볼 수 있습니다.
+        </p>
+      </div>
+      <div class="lounge-tabs" role="tablist" aria-label="미디어 종류">
+        <button type="button" role="tab" data-lpanel="videos" aria-selected="true">🎥 영상관</button>
+        <button type="button" role="tab" data-lpanel="motions" aria-selected="false">✨ 움짤 정류장</button>
+        <button type="button" role="tab" data-lpanel="photos" aria-selected="false">📸 포토 월</button>
+      </div>
+    </div>
+
+    <div class="lounge-panel active" data-lpanel="videos">
+      <div class="lounge-card">
+        <div class="video-top">
+          <article class="feature-card" id="featureCard"></article>
+          <div class="video-side">
+            <div class="vs-title">지금 많이 보는 클립 <span>HOT PICKS</span></div>
+            <div class="vs-list" id="videoSide"></div>
+          </div>
+        </div>
+        <div class="video-filter" id="videoFilter" role="group" aria-label="영상 카테고리">
+          <button type="button" data-vcat="all" aria-pressed="true">전체</button>
+          <button type="button" data-vcat="anime" aria-pressed="false">애니 · 만화</button>
+          <button type="button" data-vcat="vtuber" aria-pressed="false">버튜버</button>
+          <button type="button" data-vcat="fashion" aria-pressed="false">패션</button>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </div>
+
+    <div class="lounge-panel" data-lpanel="motions">
+      <div class="lounge-card">
+        <div class="motion-grid" id="motionGrid"></div>
+        <p style="margin:14px 2px 0;font-size:11.5px;color:var(--muted-2);line-height:1.7">
+          ✨ 움짤은 전부 <b>CSS·SVG 루프 모션</b>이라 GIF보다 가볍고, 마우스를 올리면 더 신나집니다. 글쓰기 창에서 내 글에도 붙일 수 있어요.
+        </p>
+      </div>
+    </div>
+
+    <div class="lounge-panel" data-lpanel="photos">
+      <div class="lounge-card">
+        <div class="photo-wall" id="photoWall"></div>
       </div>
     </div>
   </div>
@@ -769,6 +1102,7 @@ a{color:inherit;text-decoration:none}
       <div class="tabs" role="tablist" aria-label="카테고리">
         <button class="tab" role="tab" data-cat="all" aria-selected="true">전체 <span class="cnt" data-count="all">0</span></button>
         <button class="tab" role="tab" data-cat="anime" aria-selected="false">애니 · 만화 <span class="cnt" data-count="anime">0</span></button>
+        <button class="tab" role="tab" data-cat="vtuber" aria-selected="false">🎤 버튜버 <span class="cnt" data-count="vtuber">0</span></button>
         <button class="tab" role="tab" data-cat="fashion" aria-selected="false">패션 <span class="cnt" data-count="fashion">0</span></button>
         <button class="tab" role="tab" data-cat="free" aria-selected="false">자유게시판 <span class="cnt" data-count="free">0</span></button>
         <button class="tab" role="tab" data-cat="adult" aria-selected="false"><span class="lock">🔒</span> 19+ <span class="cnt" data-count="adult">0</span></button>
@@ -800,6 +1134,7 @@ a{color:inherit;text-decoration:none}
         <button type="button" data-sort="hot" aria-pressed="false">인기</button>
       </div>
     </div>
+    <div id="catBanner"></div>
     <div class="feed" id="feedList" aria-live="polite"></div>
   </section>
 
@@ -867,6 +1202,19 @@ a{color:inherit;text-decoration:none}
       <b>🔞 19+ 성인존 안내</b>
       <p>연령 확인 후에만 열립니다. 노골적 이미지·영상은 게시 불가, 텍스트 리뷰와 정보 공유만 허용돼요.</p>
     </section>
+
+    <section class="card media-pick" aria-label="이번 주 미디어 픽">
+      <div class="card-head" style="border-bottom-color:#e4d8fa">
+        <h3 style="color:#4b2f96">🎬 이번 주 미디어 픽</h3>
+        <span class="mono" style="margin-left:auto;color:#8a76b8">MEDIA</span>
+      </div>
+      <div class="card-body">
+        <div id="sideMotion"></div>
+        <div class="mp-t">이세계아이돌 · STARGAZERS</div>
+        <div class="mp-s">뮤비 한 편이 단편영화급. 영상관에서 바로 재생해 보세요.</div>
+        <a class="mp-link" href="#media" data-lpanel-jump="videos">영상관 열기 →</a>
+      </div>
+    </section>
   </aside>
 </main>
 
@@ -904,6 +1252,7 @@ a{color:inherit;text-decoration:none}
           <label for="wCat">어디에 올릴까요? <span class="req">*</span></label>
           <select id="wCat">
             <option value="anime">애니 · 만화</option>
+            <option value="vtuber">버튜버 (라이브 · 커버곡 · 클립)</option>
             <option value="fashion">패션</option>
             <option value="free">자유게시판 (일상 수다 · 덕질 썰 · TMI)</option>
             <option value="adult">19+ 성인 (텍스트 리뷰)</option>
@@ -924,6 +1273,20 @@ a{color:inherit;text-decoration:none}
           <label for="wBody">본문 <span class="req">*</span></label>
           <textarea id="wBody" maxlength="800" placeholder="스포일러는 맨 위에 살짝 알려주세요. 19+는 노골적 묘사 없이 리뷰·정보만! 아무 말이나 좋아요, 여기는 놀이터니까."></textarea>
           <div class="err">본문을 5자 이상 적어주세요.</div>
+        </div>
+        <div class="field media-field" id="fMedia">
+          <label for="wMedia">사진 · 유튜브 첨부 <span style="font-weight:600;color:var(--muted-2)">(선택)</span></label>
+          <input type="text" id="wMedia" placeholder="이미지 주소나 유튜브 링크를 붙여넣으면 미리보기" autocomplete="off">
+          <div class="media-preview" id="wMediaPreview"></div>
+          <div class="motion-picker" id="motionPicker">
+            <span class="mp-label">움짤 스티커</span>
+            <button type="button" data-motion="bob">둥실둥실</button>
+            <button type="button" data-motion="hearts">심쿵하트</button>
+            <button type="button" data-motion="stars">별빛</button>
+            <button type="button" data-motion="chat">채팅폭주</button>
+            <button type="button" data-motion="lp">LP스핀</button>
+          </div>
+          <div class="hint">유튜브 링크는 자동으로 영상 카드가 되고, 이미지 주소는 사진 카드가 됩니다. 첨부는 이 브라우저에만 저장돼요.</div>
         </div>
         <div class="modal-foot">
           <span class="grow"></span>
@@ -982,6 +1345,22 @@ a{color:inherit;text-decoration:none}
         <li>불법 촬영물·음란물·미성년자 관련 콘텐츠는 게시 즉시 삭제 및 영구 제재됩니다.</li>
         <li>광고·도배·거래 유도 글은 예고 없이 정리될 수 있어요.</li>
       </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="modal-card" style="position:relative">
+    <button class="lb-close" type="button" data-close aria-label="닫기">✕</button>
+    <img class="lb-img" id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <div class="lb-bar">
+      <b id="lbCap"></b>
+      <span id="lbSub"></span>
+      <div class="lb-nav">
+        <button type="button" id="lbPrev" aria-label="이전 사진">‹</button>
+        <button type="button" id="lbNext" aria-label="다음 사진">›</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1057,13 +1436,267 @@ a{color:inherit;text-decoration:none}
      State & storage
      ========================================================= */
   const KEY = "otaku-playground:v2";
-  const STATE_V = 2;
-  const CAT_LABEL = { all: "전체", anime: "애니 · 만화", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
-  const CAT_BADGE = { anime: "애니·만화", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
-  const MODE_LABEL = { all: "ALL", anime: "ANIME", fashion: "FASHION", free: "FREE TALK", adult: "19+" };
+  const STATE_V = 3;
+  const CAT_LABEL = { all: "전체", anime: "애니 · 만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
+  const CAT_BADGE = { anime: "애니·만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
+  const MODE_LABEL = { all: "ALL", anime: "ANIME", vtuber: "VTUBER", fashion: "FASHION", free: "FREE TALK", adult: "19+" };
 
   const now = Date.now();
   const mins = (m) => new Date(now - m * MIN).toISOString();
+
+  /* =========================================================
+     미디어 데이터 (영상 · 움짤 · 사진)
+     유튜브 ID는 전부 공식 채널 oEmbed로 확인한 실제 영상입니다.
+     ========================================================= */
+  const VIDEOS = [
+    { id: "nz2_gNQDiVM", cat: "vtuber", title: "이세계아이돌 'STARGAZERS' Official MV", ch: "왁타버스 WAKTAVERSE", flag: "OFFICIAL MV", note: "이번 주 미디어 픽 · 뮤비 한 편이 단편영화급", pick: true },
+    { id: "P-YPtYkViKM", cat: "anime", title: "장송의 프리렌 2기 티저 PV", ch: "TOHO animation", flag: "공식 PV", note: "2026년 1월 16일 방송 시작", pick: true },
+    { id: "cFm8fTRW_so", cat: "vtuber", title: "플레이브 '기다릴게' M/V", ch: "PLAVE", flag: "OFFICIAL MV", note: "3D 보이그룹의 보컬을 그대로 믿게 되는 곡", pick: true },
+    { id: "v4yLeNt-kCU", cat: "anime", title: "체인소 맨 본예고 (Main Trailer)", ch: "MAPPA CHANNEL", flag: "공식 예고", note: "OP는 켄시 요네즈 'KICKBACK'" },
+    { id: "hGzklPRul4w", cat: "vtuber", title: "스텔라이브 'SEKAI' 커버", ch: "스텔라이브 STELLIVE OFFICIAL", flag: "COVER", note: "합창 파트 배분이 교과서적인 커버" },
+    { id: "9O3Rgriketo", cat: "anime", title: "던전밥 PV 1탄", ch: "KADOKAWAanime", flag: "공식 PV", note: "OP는 BUMP OF CHICKEN 'Sleep Walking Orchestra'" },
+    { id: "8ZP5eqm4JqM", cat: "vtuber", title: "스이세이 'ビビデバ (Bibbidiba)' (official)", ch: "Suisei Channel", flag: "OFFICIAL MV", note: "1.9억 뷰를 넘긴 홀로라이브 대표곡" },
+    { id: "c5AWlcFbzzU", cat: "fashion", title: "2026 시티보이 & 아메카지 룩북", ch: "84mag", flag: "LOOKBOOK", note: "실패 없는 데일리 남성 패션 조합" },
+    { id: "h_iYEoLmgww", cat: "anime", title: "스파이 패밀리 1기 PV", ch: "TOHO animation", flag: "공식 PV", note: "WIT STUDIO × CloverWorks 제작" },
+    { id: "hHq_laIG66Y", cat: "vtuber", title: "니지산지 'Arc goes oN' MV", ch: "니지산지", flag: "OFFICIAL MV", note: "단체곡인데 멤버별 파트가 다 살아있음" },
+    { id: "tizCdXcyBSg", cat: "fashion", title: "도쿄 아메카지 편집숍 GLOG.62 투어", ch: "GONZO", flag: "STORE TOUR", note: "셀비지 데님 고르는 기준을 현장에서" },
+    { id: "3cEUPoPXz7E", cat: "vtuber", title: "이세계아이돌 'Be My Light' Official MV", ch: "ISEGYE IDOL", flag: "OFFICIAL MV", note: "새벽에 듣기 좋은 발라드 라인" },
+    { id: "n-sIvDbeGb0", cat: "vtuber", title: "플레이브 'Born Savage' M/V (Performance Ver.)", ch: "PLAVE", flag: "OFFICIAL MV", note: "2026년 신곡 · 퍼포먼스 버전" },
+    { id: "ftBTSbcoLwE", cat: "vtuber", title: "니지산지 KR 'All For Now!!'", ch: "니지산지 / NIJISANJI KR Official", flag: "OFFICIAL MV", note: "KR 멤버들이 함께 부른 곡" },
+    { id: "tR8YH0G67Rk", cat: "anime", title: "장송의 프리렌 1기 본PV", ch: "TOHO animation", flag: "공식 PV", note: "OP 요아소비 '勇者', ED milet 'Anytime Anywhere'" }
+  ];
+
+  const MOTIONS = [
+    { kind: "bob", title: "둥실둥실 최애캐", tag: "LOOP" },
+    { kind: "neon", title: "네온 사인 깜빡임", tag: "NEON" },
+    { kind: "hearts", title: "심쿵 하트 팝업", tag: "HEART" },
+    { kind: "stars", title: "별빛 샤워", tag: "NIGHT" },
+    { kind: "pixel", title: "픽셀 댄스 파티", tag: "BEAT" },
+    { kind: "glitch", title: "글리치 홀로그램", tag: "GLITCH" },
+    { kind: "lp", title: "LP 스핀", tag: "MUSIC" },
+    { kind: "chat", title: "채팅 폭주", tag: "LIVE" }
+  ];
+
+  const PHOTOS = [
+    { src: "assets/hero_lounge.jpg", cap: "오늘의 놀이터 라운지", sub: "AI 일러스트" },
+    { src: "assets/gallery_neon_street.jpg", cap: "비 오는 골목, 네온 감성", sub: "AI 일러스트" },
+    { src: "assets/gallery_desk.jpg", cap: "새벽 3시의 데스크 셋업", sub: "AI 생성 이미지" },
+    { src: "assets/gallery_pastel_sky.jpg", cap: "이번 분기 힐링 배경", sub: "AI 일러스트" },
+    { src: "assets/gallery_fashion_flatlay.jpg", cap: "아메카지 5템 플랫레이", sub: "AI 생성 이미지" },
+    { src: "assets/gallery_konbini.jpg", cap: "편의점 앞, 이 장면 좋아서 저장", sub: "AI 일러스트" },
+    { src: "assets/gallery_figures.jpg", cap: "굿즈 진열장 (먱지 없음)", sub: "AI 생성 이미지" },
+    { src: "assets/post_cinema.jpg", cap: "극장 가고 싶은 밤", sub: "AI 일러스트" },
+    { src: "assets/vtuber_stage.jpg", cap: "버튜버 3D 라이브 무대", sub: "AI 생성 이미지" },
+    { src: "assets/vtuber_mic.jpg", cap: "커버곡 녹음 부스", sub: "AI 일러스트" }
+  ];
+
+  // 기존 시드 글에 붙는 미디어
+  const SEED_MEDIA = {
+    p1: { type: "youtube", id: "P-YPtYkViKM", title: "장송의 프리렌 2기 티저 PV", ch: "TOHO animation" },
+    p2: { type: "image", src: "assets/gallery_pastel_sky.jpg", cap: "이번 분기 힐링 배경으로 저장한 일러스트", credit: "AI 일러스트" },
+    p3: { type: "youtube", id: "c5AWlcFbzzU", title: "2026 시티보이 & 아메카지 룩북", ch: "84mag" },
+    p4: { type: "motion", kind: "hearts", title: "10년째 심쿵 중", tag: "HEART" },
+    p7: { type: "image", src: "assets/gallery_fashion_flatlay.jpg", cap: "오버핏 셔츠 5일 코디용 플랫레이", credit: "AI 생성 이미지" },
+    p8: { type: "youtube", id: "9O3Rgriketo", title: "던전밥 PV 1탄", ch: "KADOKAWAanime" },
+    p10: { type: "youtube", id: "aEOyEtArBI8", title: "프리렌 일급 마법사 시험편 PV", ch: "TOHO animation" },
+    f1: { type: "motion", kind: "bob", title: "범인은 태연하게 세수 중", tag: "CAT" },
+    f2: { type: "motion", kind: "stars", title: "새벽 3시 감성", tag: "NIGHT" }
+  };
+
+  // 버튜버 · 미디어 신규 시드 글
+  const MEDIA_SEEDS = [
+    {
+      id: "v1", cat: "vtuber", pinned: true, author: "스텔라단1호", avatar: "스", av: 5,
+      title: "이세계아이돌 'STARGAZERS' MV — 이건 뮤비가 아니라 단편영화네요",
+      body: "컷 전환마다 색이 바뀌는데 그 색이 곡의 감정선을 그대로 따라갑니다. 3분 남짓에 이만큼 쌓아올리는 팀이 있다는 게 신기해요.\n\n밤에 불 끄고 헤드폰으로 다시 보세요. 아마 두 번째 감상이 더 좋습니다.",
+      tags: ["이세계아이돌", "왁타버스", "MV감상"],
+      createdAt: mins(26), likes: 342, liked: false,
+      media: { type: "youtube", id: "nz2_gNQDiVM", title: "이세계아이돌 'STARGAZERS' Official MV", ch: "왁타버스 WAKTAVERSE" },
+      comments: [
+        { author: "홀로홀릭", avatar: "홀", av: 4, text: "색감 진짜 이 곡을 위해 태어났... 두 번째 감상 가즈아", createdAt: mins(14) },
+        { author: "냥덕후", avatar: "냥", av: 3, text: "이 글 보고 바로 재생했습니다. 후회 없음", createdAt: mins(8) }
+      ]
+    },
+    {
+      id: "v2", cat: "vtuber", author: "보컬감별사", avatar: "보", av: 2,
+      title: "플레이브 '기다릴게' — 3D 아이돌이라고 만만히 보면 안 되는 이유",
+      body: "고음에서 힘을 빼는 방식을 봐요. 가상 캐릭터라고 목소리까지 가상인 건 아니니까요, 라이브 음원을 따로 들어보면 차이가 확 납니다.\n\n보컬만 모아 들을 수 있게 파트가 잘 설계된 곡입니다.",
+      tags: ["플레이브", "버추얼아이돌", "보컬"],
+      createdAt: mins(58), likes: 211, liked: false,
+      media: { type: "youtube", id: "cFm8fTRW_so", title: "PLAVE '기다릴게 (Wait for you)' M/V", ch: "PLAVE 플레이브" },
+      comments: [
+        { author: "밤샘요정", avatar: "밤", av: 1, text: "라이브 무대 보고 놀랐습니다. 진짜 라이브였더라고요", createdAt: mins(40) }
+      ]
+    },
+    {
+      id: "v3", cat: "vtuber", author: "커버연구회", avatar: "커", av: 4,
+      title: "스텔라이브 'SEKAI' 커버 180만 뷰 — 합창 파트 배분이 진짜 미쳤습니다",
+      body: "이 곡은 파트가 몰려 있으면 금방 단조로워지는데, 여긴 멤버마다 한 소절씩 돌아가면서 마지막에 다 같이 터집니다.\n\n커버를 들으면서 '누가 어디서 들어오는지' 찾는 재미가 있는 버전은 드물어요.",
+      tags: ["스텔라이브", "커버곡", "합창"],
+      createdAt: mins(104), likes: 168, liked: false,
+      media: { type: "youtube", id: "hGzklPRul4w", title: "セカイ(SEKAI) / 스텔라이브 cover", ch: "스텔라이브 STELLIVE OFFICIAL" },
+      comments: []
+    },
+    {
+      id: "v4", cat: "vtuber", author: "홀로홀릭", avatar: "홀", av: 4,
+      title: "스이세이 'ビビデバ' — 이 뮤비 하나로 홀로라이브 입문해도 됩니다",
+      body: "1.9억 뷰가 넘는 곡이니까 '왜 유명한지'부터 궁금해지는 게 당연합니다. 뮤비의 만화적 연출과 노래의 텐션이 같은 방향으로 계속 달려서 끝까지 처지지 않아요.\n\n입문곡으로 권하는 이유는, 이 한 곡만 봐도 이 아티스트가 어떤 톤을 쓰는 사람인지 다 보이기 때문입니다.",
+      tags: ["홀로라이브", "스이세이", "명곡"],
+      createdAt: mins(170), likes: 236, liked: false,
+      media: { type: "youtube", id: "8ZP5eqm4JqM", title: "ビビデバ / 星街すいせい(official)", ch: "Suisei Channel" },
+      comments: [
+        { author: "무한도전덕후", avatar: "무", av: 1, text: "입문곡으로 저도 이걸 추천합니다", createdAt: mins(120) }
+      ]
+    },
+    {
+      id: "v5", cat: "vtuber", author: "니지산지러", avatar: "니", av: 3,
+      title: "니지산지 'Arc goes oN' — 단체곡인데 멤버별 파트가 다 살아있는 구성",
+      body: "단체곡은 보통 누가 어디서 부르는지 모르게 섞이는데, 이 곡은 각 멤버 음색이 다 들립니다.\n\n여럿이 부르는데도 하나처럼 들리는 게 아니라, 하나로 모이면서도 각자가 들리는 쪽. 이게 어려운 거예요.",
+      tags: ["니지산지", "단체곡", "MV"],
+      createdAt: mins(240), likes: 118, liked: false,
+      media: { type: "youtube", id: "hHq_laIG66Y", title: "【MV】にじさんじ – Arc goes oN", ch: "にじさんじ" },
+      comments: []
+    },
+    {
+      id: "v6", cat: "vtuber", author: "입덕안내소", avatar: "입", av: 2,
+      title: "버튜버 입덕 가이드: 라이브 → 클립 → 커버곡 순서로 보면 안 질립니다",
+      body: "처음부터 풀 영상 3시간을 보면 대부분 중간에 나갑니다. 순서가 있어요.\n\n1) 커버곡으로 목소리를 먼저 듣고, 2) 10분짜리 클립으로 성격을 파악하고, 3) 그러다 그 멤버의 라이브에 들어가면 3시간이 아깝지 않습니다. 반대로 하면 왜 재밌는지 모르는 채로 끝나요.",
+      tags: ["버튜버입문", "입덕가이드", "클립"],
+      createdAt: mins(330), likes: 194, liked: false,
+      media: { type: "motion", kind: "chat", title: "라이브 채팅은 이렇게 흐릅니다", tag: "LIVE" },
+      comments: [
+        { author: "새벽감성", avatar: "새", av: 4, text: "이 순서대로 했더니 진짜 안 질렸습니다. 인정", createdAt: mins(260) }
+      ]
+    },
+    {
+      id: "v7", cat: "vtuber", author: "보카로출신", avatar: "보", av: 5,
+      title: "스텔라이브 'Tell Your World' 커버 — 원곡 팬도 만족하는 버전",
+      body: "보카로 원곡은 원곡대로 좋은데, 이 커버는 목소리가 하나 더 겹쳐지면서 곡의 '밝음'이 확 올라갑니다.\n\n처음 들어보시는 분은 이 버전부터 들어보고 원곡으로 가도 좋아요.",
+      tags: ["스텔라이브", "보카로", "커버곡"],
+      createdAt: mins(430), likes: 132, liked: false,
+      media: { type: "youtube", id: "5kTp7SQCR_Y", title: "STELLIVE | 'Tell Your World (Livetune)' Cover", ch: "스텔라이브 STELLIVE OFFICIAL" },
+      comments: []
+    },
+    {
+      id: "v8", cat: "vtuber", author: "무대뽀개기", avatar: "무", av: 4,
+      title: "3D 라이브 무대, 안무와 카메라 워크만 눈으로 골라보기",
+      body: "가상 스테이지의 진짜 실력은 카메라가 캐릭터를 놓치지 않는 데서 나옵니다. 빠른 안무에서도 얼굴이 화면에 계속 남아 있어야 하니까요.\n\n최근 무대를 보면서 '이건 사람이 미리 다 짜놨다' 싶은 컷이 몇 번 나와서 소름. 아래 무대 이미지 한 장이 그 무드입니다.",
+      tags: ["3D라이브", "무대", "연출"],
+      createdAt: mins(560), likes: 88, liked: false,
+      media: { type: "image", src: "assets/vtuber_stage.jpg", cap: "3D 라이브 무대 무드 (AI 생성 이미지)", credit: "AI 생성 이미지" },
+      comments: []
+    },
+    {
+      id: "a1", cat: "anime", author: "액션작화덕", avatar: "액", av: 2,
+      title: "《체인소 맨》 본예고를 다시 봤습니다 — 이 작화를 TV로 만들었다는 게",
+      body: "본예고만 봐도 전투 작화 밀도가 영화급입니다. 액션 디렉션을 누가 잡았는지가 화면에서 그대로 보이는 드문 케이스예요.\n\n본편이 기대되는 이유는 작화보다 '속도 조절'입니다. 이 팀은 언제 멈춰야 하는지 알아요.",
+      tags: ["체인소맨", "MAPPA", "작화"],
+      createdAt: mins(140), likes: 176, liked: false,
+      media: { type: "youtube", id: "v4yLeNt-kCU", title: "Chainsaw Man - Main Trailer", ch: "MAPPA CHANNEL" },
+      comments: []
+    },
+    {
+      id: "a2", cat: "anime", author: "아냐지갑", avatar: "아", av: 1,
+      title: "《스파이 패밀리》 1기 PV 회고 — 지금 봐도 시리즈의 방향이 다 보임",
+      body: "시리즈의 첫 PV에는 이 작품이 '코미디인지 액션인지'에 대한 답이 이미 들어 있습니다. 코미디 비중을 먼저 보여주고 마지막에 액션 한 컷으로 끝내죠.\n\n그 균형이 이후 시즌까지 그대로 왔습니다.",
+      tags: ["스파이패밀리", "입덕", "회고"],
+      createdAt: mins(520), likes: 121, liked: false,
+      media: { type: "youtube", id: "h_iYEoLmgww", title: "TVアニメ『SPY×FAMILY』第1弾PV", ch: "TOHO animation" },
+      comments: []
+    },
+    {
+      id: "a3", cat: "anime", author: "극장가기사" , avatar: "극", av: 3,
+      title: "1월 극장가 라인업 정리 (스포 거의 없음)",
+      body: "1월은 신작보다 '재개봉 + 극장판'이 강한 달입니다. 범작을 걸러내려면 예고편에서 전투신보다 인물 대사 컷을 먼저 보세요. 대사가 좋으면 대부분 성공합니다.\n\n아래는 그 감성으로 고른 극장 이미지. 팝콘은 무조건 캐러멜입니다.",
+      tags: ["극장판", "2026신작", "정리"],
+      createdAt: mins(700), likes: 94, liked: false,
+      media: { type: "image", src: "assets/post_cinema.jpg", cap: "극장 가고 싶은 밤 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: []
+    },
+    {
+      id: "fa1", cat: "fashion", author: "아메카지장인", avatar: "아", av: 3,
+      title: "도쿄 아메카지 편집숍 투어 — 셀비지 데님 고르는 기준",
+      body: "매장 가서 '이 데님 예쁘다'로 고르면 대부분 실패합니다. 기준은 세 가지예요.\n\n1) 셀비지 폭, 2) 봉제선 마감, 3) 세탁 후 수축을 감안한 기장. 이 셋만 봐도 3년은 입습니다.",
+      tags: ["아메카지", "도쿄", "데님"],
+      createdAt: mins(300), likes: 116, liked: false,
+      media: { type: "youtube", id: "tizCdXcyBSg", title: "일본에서 주목받는 아메카지 브랜드 방문 GLOG.62", ch: "GONZO" },
+      comments: []
+    },
+    {
+      id: "fa2", cat: "fashion", author: "스트릿봇", avatar: "스", av: 4,
+      title: "아메카지 필수템 14개 정리 — 결국 다시 입는 건 이 조합",
+      body: "시즌마다 리스트를 새로 만들 필요가 없습니다. 아우터·셔츠·치노·데님·부츠, 이 다섯 축만 제대로 고르면 나머지는 조합입니다.\n\n영상에서 '할인율 높은 것보다 시그니처 아이템'을 사라고 하는 부분이 제일 와닿았어요.",
+      tags: ["아메카지", "필수템", "코디"],
+      createdAt: mins(640), likes: 97, liked: false,
+      media: { type: "youtube", id: "fqsmiazpB2s", title: "아메카져들을 위한 14개의 필수템", ch: "GONZO" },
+      comments: []
+    },
+    {
+      id: "fr1", cat: "free", author: "방구석장인", avatar: "방", av: 4,
+      title: "데스크 셋업 공개 — 피규어 진열장 + 간접조명",
+      body: "3년에 걸쳐 조금씩 산 것들인데, 정리하고 나니 한 번에 사는 것보다 훨씬 만족도가 높습니다.\n\n핵심은 조명입니다. 모니터 뒤 간접조명 하나만 넣어도 방이 두 배로 비싸 보여요.",
+      tags: ["데스크셋업", "피규어", "방꾸미기"],
+      createdAt: mins(200), likes: 152, liked: false,
+      media: { type: "image", src: "assets/gallery_desk.jpg", cap: "새벽 3시의 데스크 셋업 (AI 생성 이미지)", credit: "AI 생성 이미지" },
+      comments: [
+        { author: "굿즈수집가", avatar: "굿", av: 2, text: "진열장 유리문 있는 거랑 없는 거 차이가 크죠", createdAt: mins(150) }
+      ]
+    },
+    {
+      id: "fr2", cat: "free", author: "심야감상", avatar: "심", av: 1,
+      title: "비 오는 밤 편의점 앞, 이 장면 하나로 애니 한 편 본 기분",
+      body: "우산 없이 뛰어가서 봉지 라면 사고, 나오니까 비가 그쳤습니다. 그 3분이 왜 이렇게 좋은지 모르겠어요.\n\n사진은 그날 감성으로 만든 그림입니다. 여러분의 '이 장면'은 어떤 건가요?",
+      tags: ["심야감성", "편의점", "사진"],
+      createdAt: mins(380), likes: 108, liked: false,
+      media: { type: "image", src: "assets/gallery_konbini.jpg", cap: "비 오는 밤 편의점 앞 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: []
+    },
+    {
+      id: "fr3", cat: "free", author: "움짤수집중", avatar: "움", av: 3,
+      title: "오늘의 움짤: 픽셀 댄스",
+      body: "글 올릴 때 움짤 붙이는 재미로 여기 옵니다. 이번엔 픽셀 댄스 스티커.\n\n이퀄라이저가 곡 따라 움직이는 것처럼 보이는 건 착각입니다. 다 CSS예요.",
+      tags: ["움짤", "모션", "오늘의TMI"],
+      createdAt: mins(760), likes: 71, liked: false,
+      media: { type: "motion", kind: "pixel", title: "픽셀 댄스 파티", tag: "BEAT" },
+      comments: []
+    },
+    {
+      id: "ad2", cat: "adult", author: "성인존지기", avatar: "성", av: 4,
+      title: "[트렌드] 2026 상반기, '스토리형' 작품이 대세인 이유",
+      body: "최근 화제작들을 보면 자극적인 구성보다 인물의 서사와 감정선으로 승부하는 쪽이 늘었습니다. 리뷰도 '무엇을 보여줬나'보다 '어떤 감정을 남겼나'로 옮겨가는 중이에요.\n\n이 게시판은 그런 관찰을 적는 곳입니다. 노골적 묘사 없이, 작품성 위주로.",
+      tags: ["트렌드", "리뷰법", "성인존"],
+      createdAt: mins(90), likes: 74, liked: false,
+      media: { type: "safe", icon: "📈", label: "트렌드 리포트", text: "스토리 · 연출 · 러닝타임 구성 중심의 텍스트 리뷰만 게시합니다." },
+      comments: []
+    },
+    {
+      id: "ad3", cat: "adult", author: "연출관찰자", avatar: "연", av: 2,
+      title: "[연출 노트] 조명·색보정·러닝타임 — 좋은 작품을 구분하는 세 기준",
+      body: "같은 장면도 조명을 어디에 두느냐로 전혀 다르게 읽힙니다. 색보정이 차분한 작품은 대체로 서사도 차분합니다.\n\n세 번째는 러닝타임 구성이에요. 중반부가 늘어지는 작품은 후반 몰입이 무너지기 쉬워요. 이 세 가지만 봐도 리뷰가 달라집니다.",
+      tags: ["연출", "조명", "리뷰법"],
+      createdAt: mins(410), likes: 58, liked: false,
+      media: { type: "safe", icon: "🎥", label: "연출 관찰 노트", text: "작품의 조명·색감·편집 리듬을 텍스트로만 정리합니다." },
+      comments: []
+    },
+    {
+      id: "ad4", cat: "adult", author: "취향탐구", avatar: "취", av: 2,
+      title: "[인터뷰 읽기] 배우 프로필과 필모부터 보는 습관",
+      body: "작품을 고를 때 배우의 필모를 먼저 보는 습관이 생겼습니다. 어떤 장르를 오래 했는지 보이면 취향이 빨리 정리돼요.\n\n비방 없이, 작품 단위로만 이야기합시다. 배우 이름은 존중해서 표기해 주세요.",
+      tags: ["인터뷰", "프로필", "수다"],
+      createdAt: mins(880), likes: 44, liked: false,
+      media: { type: "safe", icon: "🎤", label: "인터뷰 · 프로필", text: "실제 인물에 대한 비방·신상 공개는 제재 대상입니다." },
+      comments: []
+    },
+    {
+      id: "ad5", cat: "adult", author: "야간감상", avatar: "야", av: 1,
+      title: "[안전 가이드] 심야 감상 루틴 — 볼륨·휴식·기록",
+      body: "밤에 오래 보면 다음 날이 망가집니다. 저는 40분마다 5분씩 끊고, 볼륨은 최대의 60%로 고정합니다.\n\n그리고 본 작품은 한 줄 기록을 남깁니다. 나중에 취향이 정리되고, 무엇보다 기억이 남아요.",
+      tags: ["가이드", "심야", "습관"],
+      createdAt: mins(1400), likes: 37, liked: false,
+      media: { type: "safe", icon: "🌙", label: "안전 감상 가이드", text: "미성년자 관련 콘텐츠·불법 촬영물은 게시 즉시 제재됩니다." },
+      comments: []
+    }
+  ];
 
   const SEED_POSTS = [
     {
@@ -1188,7 +1821,7 @@ a{color:inherit;text-decoration:none}
 
   const ROUNDS = [
     {
-      id: "r1", label: "ROUND 1 / 3", tag: "예선", q: "이번 주 최애는?",
+      id: "r1", label: "ROUND 1 / 4", tag: "예선", q: "이번 주 최애는?",
       opts: [
         { nm: "프리렌", src: "《장송의 프리렌》", base: 52 },
         { nm: "마키마", src: "《체인소 맨》", base: 44 },
@@ -1197,7 +1830,16 @@ a{color:inherit;text-decoration:none}
       ]
     },
     {
-      id: "r2", label: "ROUND 2 / 3", tag: "결승 진출", q: "최고의 힐링 캐릭터는?",
+      id: "r2", label: "ROUND 2 / 4", tag: "버튜버전", q: "2026 최애 버튜버는?",
+      opts: [
+        { nm: "이세계아이돌", src: "왁타버스 · 버추얼 아이돌", base: 61 },
+        { nm: "플레이브", src: "버추얼 보이그룹", base: 48 },
+        { nm: "스텔라이브", src: "버추얼 걸그룹", base: 39 },
+        { nm: "호시마치 스이세이", src: "홀로라이브", base: 35 }
+      ]
+    },
+    {
+      id: "r3", label: "ROUND 3 / 4", tag: "결승 진출", q: "최고의 힐링 캐릭터는?",
       opts: [
         { nm: "라이오스", src: "《던전밥》", base: 41 },
         { nm: "마루코", src: "《앵무새 상점》", base: 28 },
@@ -1206,7 +1848,7 @@ a{color:inherit;text-decoration:none}
       ]
     },
     {
-      id: "r3", label: "ROUND 3 / 3", tag: "파이널", q: "2026년 최고의 한 컷은?",
+      id: "r4", label: "ROUND 4 / 4", tag: "파이널", q: "2026년 최고의 한 컷은?",
       opts: [
         { nm: "검을 내려놓는 장면", src: "《프리렌》 2기", base: 46 },
         { nm: "빈 의자에 남은 온기", src: "《체인소 맨》", base: 38 },
@@ -1218,22 +1860,31 @@ a{color:inherit;text-decoration:none}
 
   const TAGS = [
     { name: "프리렌", n: 3260, heat: 9 },
+    { name: "이세계아이돌", n: 3120, heat: 9 },
     { name: "2026신작", n: 2841, heat: 8 },
     { name: "오늘의TMI", n: 2317, heat: 8 },
+    { name: "플레이브", n: 2148, heat: 8 },
     { name: "최애자랑", n: 2104, heat: 8 },
+    { name: "스텔라이브", n: 1863, heat: 7 },
     { name: "아메카지", n: 1877, heat: 7 },
     { name: "심야덕질", n: 1604, heat: 6 },
+    { name: "커버곡", n: 1284, heat: 6 },
     { name: "명작정주행", n: 1502, heat: 6 },
+    { name: "홀로라이브", n: 1197, heat: 5 },
     { name: "품번리뷰", n: 1188, heat: 5 },
     { name: "코디", n: 940, heat: 4 },
     { name: "힐링", n: 812, heat: 4 }
   ];
 
   function freshState() {
+    const seeds = JSON.parse(JSON.stringify(SEED_POSTS)).map((p) => {
+      if (SEED_MEDIA[p.id]) p.media = JSON.parse(JSON.stringify(SEED_MEDIA[p.id]));
+      return p;
+    }).concat(JSON.parse(JSON.stringify(MEDIA_SEEDS)));
     return {
       v: STATE_V,
       nextId: 100,
-      posts: JSON.parse(JSON.stringify(SEED_POSTS)),
+      posts: seeds,
       vote: {
         round: 0,
         counts: ROUNDS.map((r) => r.opts.map((o) => o.base)),
@@ -1247,9 +1898,19 @@ a{color:inherit;text-decoration:none}
       const raw = localStorage.getItem(KEY);
       if (!raw) return freshState();
       const data = JSON.parse(raw);
+      // v2 → v3 : 사용자가 쓴 글·댓글·투표는 살리고, 새 미디어 시드와 버츄버 카테고리를 더한다
+      if (data && data.v === 2 && Array.isArray(data.posts)) {
+        const fresh = freshState();
+        const mine = data.posts.filter((p) => p && /^u/.test(p.id));
+        const oldPick = data.vote && data.vote.myPick ? data.vote.myPick : [];
+        fresh.posts = mine.concat(fresh.posts);
+        fresh.vote.myPick = fresh.vote.myPick.map((z, i) => (oldPick[i] === undefined ? null : oldPick[i]));
+        try { localStorage.setItem(KEY, JSON.stringify(fresh)); } catch (e) {}
+        return fresh;
+      }
       if (!data || data.v !== STATE_V || !Array.isArray(data.posts)) return freshState();
       // heal missing structures
-      if (!data.vote || !Array.isArray(data.vote.counts)) data.vote = freshState().vote;
+      if (!data.vote || !Array.isArray(data.vote.counts) || data.vote.counts.length !== ROUNDS.length) data.vote = freshState().vote;
       data.posts = data.posts.filter((p) => p && p.id && p.cat);
       return data;
     } catch (e) {
@@ -1288,12 +1949,15 @@ a{color:inherit;text-decoration:none}
      ========================================================= */
   function buildTicker() {
     const items = [
+      ["🎤", "버튜버 스테이지 <b>오픈</b> · 이세계아이돌 · 플레이브"],
+      ["🎬", "미디어 라운지에서 <b>공식 PV</b> 바로 재생"],
       ["🔥", "<b>프리렌 2기</b> 최종화 반응 폭발"],
       ["🏆", "최애 월드컵 <b>ROUND 1</b> 진행 중"],
+      ["✨", "움짤 정류장에 <b>루프 모션 8종</b> 추가"],
       ["💬", "자유게시판에 <b>새벽 썰</b> 올라오는 중"],
       ["🛍️", "아메카지 코디 글이 <b>실시간 1위</b>"],
       ["🔞", "성인존은 <b>연령 확인 후</b> 입장"],
-      ["✨", "2026 신작 <b>5작품</b> 정리글 업데이트"],
+      ["📸", "포토 월에 <b>AI 일러스트 10장</b> 공개"],
       ["🎈", "지금 <b>1,208명</b>이 놀이터에서 놀고 있어요"],
       ["📌", "스포일러 글에는 <b>표시</b> 부탁드려요"]
     ];
@@ -1301,6 +1965,187 @@ a{color:inherit;text-decoration:none}
       '<span class="ticker-item"><span class="ticker-dot"></span>' + e + " " + t + "</span>").join("");
     $("#tickerTrack").innerHTML = one + one;
   }
+
+  /* =========================================================
+     미디어 — 유튜브 라이트 플레이어 · 움짤 · 포토 월 · 라이트박스
+     ========================================================= */
+  const YT_TRI = '<svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
+
+  function ytLite(v) {
+    return '<button class="yt-lite" type="button" data-yt="' + esc(v.id) + '" data-yt-title="' + esc(v.title || "") + '" aria-label="' + esc((v.title || "유튜브 영상") + " 재생") + '">' +
+      '<img src="assets/yt_' + esc(v.id) + '.jpg" alt="' + esc(v.title || "영상 썸네일") + '" loading="lazy" width="800" height="450">' +
+      '<span class="yt-play"><i>' + YT_TRI + '</i></span>' +
+      '<span class="yt-flag ' + esc(v.cat || "") + '">' + esc(v.flag || "영상") + '</span>' +
+      '</button>';
+  }
+
+  function ytFrameHTML(id, title) {
+    return '<div class="yt-loading">VIDEO LOADING…</div>' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(title || "유튜브 영상") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure" allowfullscreen onload="this.previousElementSibling.style.display=\'none\'"></iframe>';
+  }
+
+  function playYT(btn) {
+    const frame = btn.closest(".yt-frame");
+    if (!frame || frame.dataset.playing) return;
+    frame.dataset.playing = "1";
+    frame.innerHTML = ytFrameHTML(btn.dataset.yt, btn.dataset.ytTitle);
+  }
+
+  // 움짤 신(scene) — 전부 CSS 루프 모션
+  function motionScene(kind) {
+    let inner = "";
+    if (kind === "bob") {
+      inner = '<span class="mo-spark s1">✦</span><span class="mo-spark s2">✧</span><span class="mo-spark s3">⋆</span>' +
+        '<div class="mo-blob"><i></i><i></i></div><span class="mo-shadow"></span>';
+    } else if (kind === "neon") {
+      inner = '<span class="mo-nsign">OTAKU</span><span class="mo-nsub">PLAYGROUND 24H</span>';
+    } else if (kind === "hearts") {
+      inner = '<div class="mo-bubble">심쿵 🤍</div>';
+      const hs = ["💖", "💗", "💕", "💖", "💗", "💕", "💖"];
+      for (let i = 0; i < 7; i++) {
+        inner += '<span class="mo-h" style="left:' + (9 + i * 12) + '%;--r:' + ((i % 2 ? 1 : -1) * (8 + i * 3)) + 'deg;animation-delay:' + (i * 0.42).toFixed(2) + 's">' + hs[i] + '</span>';
+      }
+    } else if (kind === "stars") {
+      inner = '<span class="mo-moon"></span>';
+      for (let i = 0; i < 20; i++) {
+        const sz = i % 4 === 0 ? 3 : 2;
+        inner += '<span class="mo-st" style="left:' + ((i * 37) % 100) + '%;top:-6px;width:' + sz + 'px;height:' + sz + 'px;animation-duration:' + (2.6 + ((i * 13) % 26) / 10).toFixed(2) + 's;animation-delay:' + (((i * 7) % 30) / 10).toFixed(1) + 's"></span>';
+      }
+    } else if (kind === "pixel") {
+      inner = '<div class="mo-eq">';
+      for (let i = 0; i < 10; i++) inner += '<i style="animation-delay:' + (i * 0.09).toFixed(2) + 's"></i>';
+      inner += '</div><span class="mo-inv">👾</span>';
+    } else if (kind === "glitch") {
+      inner = '<span class="mo-holo"></span><span class="mo-gt" data-t="HOLOGRAM">HOLOGRAM</span>';
+    } else if (kind === "lp") {
+      inner = '<div class="mo-arm"></div><div class="mo-disc"></div>' +
+        '<span class="mo-note" style="left:30%;bottom:30px">♪</span>' +
+        '<span class="mo-note" style="left:68%;bottom:24px;animation-delay:1.3s">♫</span>';
+    } else if (kind === "chat") {
+      const msgs = ["001 wak ㅋㅋㅋㅋ", "이 곡 진짜 미쳤다", "파트 배분 봐", "고음 미쳤음", "다 같이 불러요", "채팅 폭주 중"];
+      inner = '<span class="mo-live"><i></i>LIVE</span><div class="mo-cbar">';
+      msgs.forEach((m, i) => {
+        inner += '<span class="mo-msg" style="animation-delay:' + (i * 0.62).toFixed(2) + 's">' + esc(m) + '</span>';
+      });
+      inner += '</div>';
+    }
+    return '<div class="mo-scene mo-' + esc(kind) + '">' + inner + '</div>';
+  }
+
+  function motionCard(m) {
+    return '<article class="mo-card">' + motionScene(m.kind) +
+      '<div class="mo-label"><b>' + esc(m.title) + '</b><span>' + esc(m.tag) + '</span></div></article>';
+  }
+
+  let videoCat = "all";
+
+  function renderFeature() {
+    const v = VIDEOS.filter((x) => x.pick)[0] || VIDEOS[0];
+    const box = $("#featureCard");
+    if (!box) return;
+    box.innerHTML =
+      '<div class="yt-frame">' + ytLite({ id: v.id, title: v.title, flag: v.flag, cat: v.cat }) + '</div>' +
+      '<div class="fc-body">' +
+        '<span class="fc-kicker">🎬 이번 주 미디어 픽</span>' +
+        '<h3>' + esc(v.title) + '</h3>' +
+        '<p>' + esc(v.note || "") + '</p>' +
+        '<div class="fc-ch"><span>' + esc(v.ch) + '</span><span>·</span><span>클릭하면 바로 재생</span></div>' +
+      '</div>';
+
+    const picks = VIDEOS.filter((x) => x !== v).slice(0, 4);
+    $("#videoSide").innerHTML = picks.map((x) =>
+      '<button class="vs-item" type="button" data-yt="' + esc(x.id) + '" data-yt-title="' + esc(x.title) + '" aria-label="' + esc(x.title + " 재생") + '">' +
+        '<span class="vs-thumb"><img src="assets/yt_' + esc(x.id) + '.jpg" alt="" loading="lazy" width="800" height="450"><span class="vs-play"><i>▶</i></span></span>' +
+        '<span class="vs-meta"><b>' + esc(x.title) + '</b><span>' + esc(x.ch) + '</span></span>' +
+      '</button>').join("");
+
+    // 사이드 리스트는 카드 전체가 아니라 프레임 안에서 재생
+    $$("#videoSide .vs-item").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        openFeatureFor(btn.dataset.yt, btn.dataset.ytTitle);
+      });
+    });
+  }
+
+  function openFeatureFor(id, title) {
+    const v = VIDEOS.filter((x) => x.id === id)[0];
+    const box = $("#featureCard");
+    if (!box || !v) return;
+    box.innerHTML =
+      '<div class="yt-frame">' + ytLite({ id: v.id, title: v.title, flag: v.flag, cat: v.cat }) + '</div>' +
+      '<div class="fc-body"><span class="fc-kicker">🎬 ' + esc(v.flag) + '</span>' +
+      '<h3>' + esc(v.title) + '</h3><p>' + esc(v.note || "") + '</p>' +
+      '<div class="fc-ch"><span>' + esc(v.ch) + '</span><span>·</span><span>클릭하면 바로 재생</span></div></div>';
+    playYT(box.querySelector(".yt-lite"));
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function renderVideoGrid() {
+    const list = videoCat === "all" ? VIDEOS : VIDEOS.filter((v) => v.cat === videoCat);
+    $("#videoGrid").innerHTML = list.map((v) =>
+      '<article class="vcard">' +
+        '<div class="yt-frame">' + ytLite(v) + '</div>' +
+        '<div class="vc-body">' +
+          '<span class="vc-cat ' + esc(v.cat) + '">' + esc((CAT_BADGE[v.cat] || v.cat).toUpperCase()) + '</span>' +
+          '<span class="vc-t">' + esc(v.title) + '</span>' +
+          '<span class="vc-ch">' + esc(v.ch) + '</span>' +
+        '</div>' +
+      '</article>').join("");
+  }
+
+  function renderMotionGrid() {
+    $("#motionGrid").innerHTML = MOTIONS.map(motionCard).join("");
+    const side = $("#sideMotion");
+    if (side) side.innerHTML = motionScene("neon");
+  }
+
+  function renderPhotoWall() {
+    $("#photoWall").innerHTML = PHOTOS.map((p, i) =>
+      '<figure data-photo="' + i + '" tabindex="0" role="button" aria-label="' + esc(p.cap + " 크게 보기") + '">' +
+        '<img src="' + esc(p.src) + '" alt="' + esc(p.cap) + '" loading="lazy">' +
+        '<figcaption><b>' + esc(p.cap) + '</b><span>' + esc(p.sub) + '</span></figcaption>' +
+      '</figure>').join("");
+  }
+
+  /* 라이트박스 */
+  let lbIndex = 0;
+  function openLightbox(index) {
+    lbIndex = (index + PHOTOS.length) % PHOTOS.length;
+    const p = PHOTOS[lbIndex];
+    $("#lbImg").src = p.src;
+    $("#lbImg").alt = p.cap;
+    $("#lbCap").textContent = p.cap;
+    $("#lbSub").textContent = p.sub + " · " + (lbIndex + 1) + " / " + PHOTOS.length;
+    openModal($("#lightbox"));
+  }
+
+  document.addEventListener("click", function (e) {
+    const ph = e.target.closest("[data-photo]");
+    if (ph) { openLightbox(Number(ph.dataset.photo)); return; }
+    const pi = e.target.closest(".pimg");
+    if (pi) {
+      const src = pi.dataset.photoSrc;
+      const cap = pi.dataset.photoCap || "첨부 사진";
+      const idx = PHOTOS.findIndex((p) => p.src === src);
+      if (idx >= 0) { openLightbox(idx); return; }
+      $("#lbImg").src = src; $("#lbImg").alt = cap;
+      $("#lbCap").textContent = cap;
+      $("#lbSub").textContent = "게시글 첨부 사진";
+      openModal($("#lightbox"));
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!$("#lightbox").classList.contains("open")) return;
+    if (e.key === "ArrowRight") { openLightbox(lbIndex + 1); }
+    if (e.key === "ArrowLeft") { openLightbox(lbIndex - 1); }
+  });
+
+  /* 움짤 · 영상 카드 클릭 (문서 단위 위임) */
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".yt-lite");
+    if (btn) { e.preventDefault(); playYT(btn); }
+  });
 
   /* =========================================================
      Tabs / tags / search
@@ -1323,9 +2168,10 @@ a{color:inherit;text-decoration:none}
     let html = '<span class="tag-strip-label">지금 뜨는 태그 →</span>';
     names.forEach((name) => {
       const on = activeTags.indexOf(name) !== -1;
-      const n = counts[name] || 0;
+      const known = TAGS.filter((t) => t.name === name)[0];
+      const n = known ? known.n : (counts[name] || 0);
       html += '<button class="chip" type="button" data-tag="' + esc(name) + '" aria-pressed="' + on + '">' +
-        "#" + esc(name) + (n ? ' <span class="num">' + n + "</span>" : "") + "</button>";
+        "#" + esc(name) + (n ? ' <span class="num">' + nf(n) + "</span>" : "") + "</button>";
     });
     if (activeTags.length) {
       html += '<button class="chip chip-clear" type="button" id="clearTags">✕ 태그 필터 해제</button>';
@@ -1378,6 +2224,31 @@ a{color:inherit;text-decoration:none}
 
   function commentCount(p) { return (p.comments || []).length; }
 
+  function mediaHTML(p) {
+    const m = p.media;
+    if (!m || !m.type) return "";
+    if (m.type === "youtube" && m.id) {
+      return '<div class="post-media"><div class="yt-wrap"><div class="yt-frame">' +
+        ytLite({ id: m.id, title: m.title || "유튜브 영상", flag: "YOUTUBE", cat: "" }) +
+        '</div></div><div class="media-meta"><span class="mtag">YOUTUBE</span><b>' + esc(m.title || "유튜브 영상") + '</b>' +
+        (m.ch ? '<span>· ' + esc(m.ch) + '</span>' : "") + '</div></div>';
+    }
+    if (m.type === "image" && m.src) {
+      return '<div class="post-media"><figure class="pimg" data-photo-src="' + esc(m.src) + '" data-photo-cap="' + esc(m.cap || "첨부 사진") + '">' +
+        '<span class="zoom">⤢</span><img src="' + esc(m.src) + '" alt="' + esc(m.cap || "첨부 사진") + '" loading="lazy">' +
+        '<figcaption><b>' + esc(m.cap || "첨부 사진") + '</b>' + (m.credit ? '<span>· ' + esc(m.credit) + '</span>' : "") + '</figcaption></figure></div>';
+    }
+    if (m.type === "motion") {
+      return '<div class="post-media"><div class="mo-inline">' + motionScene(m.kind || "bob") +
+        '<div class="mo-cap"><b>' + esc(m.title || "움짤") + '</b><span>· CSS 루프 모션 · ' + esc(m.tag || "LOOP") + '</span></div></div></div>';
+    }
+    if (m.type === "safe") {
+      return '<div class="post-media"><div class="safe-card"><span class="sc-ic">' + esc(m.icon || "🔞") + '</span>' +
+        '<div class="sc-tx"><b>' + esc(m.label || "안전 카드") + '</b><span>' + esc(m.text || "") + '</span></div></div></div>';
+    }
+    return "";
+  }
+
   function postHTML(p) {
     const locked = p.cat === "adult" && !verified;
     const tags = (p.tags || []).map((t) =>
@@ -1389,16 +2260,18 @@ a{color:inherit;text-decoration:none}
         '<div class="comment-bubble"><div class="comment-head"><b>' + esc(c.author) + "</b><span>" + timeAgo(c.createdAt) + "</span></div>" +
         "<p>" + esc(c.text) + "</p></div></div>").join("")
       : '<div class="comment-empty">아직 아무도 없어요. 첫 덕담을 남겨보세요 ✍️</div>';
+    const icon = p.cat === "adult" ? "🔞 " : p.cat === "free" ? "💬 " : p.cat === "vtuber" ? "🎤 " : "";
 
     return '<article class="post' + (locked ? " locked" : "") + '" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '">' +
       '<div class="post-top">' +
-        '<span class="badge badge-' + esc(p.cat) + '">' + (p.cat === "adult" ? "🔞 " : (p.cat === "free" ? "💬 " : "")) + esc(CAT_BADGE[p.cat] || p.cat) + "</span>" +
+        '<span class="badge badge-' + esc(p.cat) + '">' + icon + esc(CAT_BADGE[p.cat] || p.cat) + "</span>" +
         '<span class="post-time">' + timeAgo(p.createdAt) + "</span>" +
         (p.pinned ? '<span class="post-pin">📌 고정</span>' : "") +
       "</div>" +
       "<h2><button type=\"button\" data-expand>" + esc(p.title) + "</button></h2>" +
       '<p class="post-body">' + esc(p.body) + "</p>" +
       '<button class="post-more" type="button" data-expand>더 보기 ▾</button>' +
+      mediaHTML(p) +
       (tags ? '<div class="post-tags">' + tags + "</div>" : "") +
       '<div class="post-foot">' +
         '<div class="author"><span class="avatar ' + (p.av ? "a" + p.av : "") + '">' + esc(p.avatar || "?") + "</span>" +
@@ -1432,6 +2305,7 @@ a{color:inherit;text-decoration:none}
     const list = filtered();
     const feed = $("#feedList");
     $("#feedCount").textContent = list.length + " posts";
+    renderCatBanner();
 
     if (!list.length) {
       feed.innerHTML = '<div class="empty"><span class="em">🛝</span><b>여기 아무도 없어요 (텅 비었음)</b>' +
@@ -1441,6 +2315,25 @@ a{color:inherit;text-decoration:none}
     }
     renderCounts();
     renderTagStrip();
+  }
+
+  function renderCatBanner() {
+    const el = $("#catBanner");
+    if (!el) return;
+    if (activeCat === "vtuber") {
+      el.innerHTML = '<div class="cat-banner"><img src="assets/vtuber_stage.jpg" alt="버튜버 3D 라이브 무대 일러스트">' +
+        '<div class="cb-in"><span class="cb-kicker"><i></i>VTUBER STAGE</span>' +
+        '<h3>🎤 버튜버 스테이지</h3>' +
+        '<p>이세계아이돌 · 플레이브 · 스텔라이브 · 홀로라이브 · 니지산지. 공식 MV와 커버곡은 미디어 라운지에서 바로 재생되고, 라이브 감상은 이 피드에서 나눠요.</p>' +
+        '<div class="cb-chips"><span>#이세계아이돌</span><span>#플레이브</span><span>#스텔라이브</span><span>#홀로라이브</span><span>#니지산지</span></div></div></div>';
+    } else if (activeCat === "fashion") {
+      el.innerHTML = '<div class="cat-banner" style="--night:#1a2b26"><img src="assets/gallery_fashion_flatlay.jpg" alt="아메카지 플랫레이">' +
+        '<div class="cb-in"><span class="cb-kicker"><i></i>STYLE ROOM</span>' +
+        '<h3>🧥 패션 룸</h3><p>아메카지부터 스트릿까지. 룩북 영상과 플랫레이 사진으로 조합만 골라 입어요.</p>' +
+        '<div class="cb-chips"><span>#아메카지</span><span>#스트릿</span><span>#코디</span><span>#룩북</span></div></div></div>';
+    } else {
+      el.innerHTML = "";
+    }
   }
 
   /* =========================================================
@@ -1756,6 +2649,87 @@ a{color:inherit;text-decoration:none}
     });
   });
 
+  /* --- 글쓰기 첨부: 유튜브 링크 / 이미지 주소 / 움짤 스티커 --- */
+  const wMedia = $("#wMedia");
+  const wPreview = $("#wMediaPreview");
+  let pendingMotion = null;
+
+  function parseYouTube(url) {
+    const m = String(url || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  function looksLikeImage(url) {
+    return /^https?:\/\/\S+\.(png|jpe?g|gif|webp|avif)(\?\S*)?$/i.test(url.trim());
+  }
+
+  function paintMediaPreview() {
+    const raw = wMedia.value.trim();
+    const yt = parseYouTube(raw);
+    if (yt) {
+      wPreview.className = "media-preview show";
+      wPreview.innerHTML = '<img src="https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg" alt="유튜브 미리보기" onerror="this.remove()">' +
+        '<div class="pv-tx"><b>유튜브 영상이 연결됩니다</b>영상 ID · ' + esc(yt) + '<br>글에 클릭 재생 카드로 들어가요.</div>' +
+        '<button class="pv-x" type="button" data-pv-clear aria-label="첨부 지우기">✕</button>';
+      return;
+    }
+    if (raw && looksLikeImage(raw)) {
+      wPreview.className = "media-preview show";
+      wPreview.innerHTML = '<img src="' + esc(raw) + '" alt="이미지 미리보기" onerror="this.src=\'\';this.alt=\'이미지를 불러올 수 없어요\'">' +
+        '<div class="pv-tx"><b>이미지가 첨부됩니다</b>주소가 맞는지 미리보기로 확인해 주세요.</div>' +
+        '<button class="pv-x" type="button" data-pv-clear aria-label="첨부 지우기">✕</button>';
+      return;
+    }
+    if (pendingMotion) {
+      const m = MOTIONS.filter((x) => x.kind === pendingMotion)[0];
+      wPreview.className = "media-preview show";
+      wPreview.innerHTML = '<div style="width:112px;height:63px;border-radius:8px;overflow:hidden;flex:0 0 auto" class="mo-inline">' + motionScene(pendingMotion) + '</div>' +
+        '<div class="pv-tx"><b>움짤 스티커 · ' + esc(m ? m.title : pendingMotion) + '</b>글 아래에 움직이는 카드로 붙어요.</div>' +
+        '<button class="pv-x" type="button" data-pv-clear aria-label="첨부 지우기">✕</button>';
+      return;
+    }
+    if (raw) {
+      wPreview.className = "media-preview show";
+      wPreview.innerHTML = '<div class="pv-tx"><b>주소를 알아보지 못했어요</b>유튜브 링크(youtu.be / watch?v=) 또는 .jpg·.png·.gif 주소를 붙여주세요.</div>' +
+        '<button class="pv-x" type="button" data-pv-clear aria-label="첨부 지우기">✕</button>';
+      return;
+    }
+    wPreview.className = "media-preview";
+    wPreview.innerHTML = "";
+  }
+
+  function resolveMediaInput() {
+    const raw = wMedia.value.trim();
+    const yt = parseYouTube(raw);
+    if (yt) return { type: "youtube", id: yt, title: "내가 붙인 유튜브 영상", ch: "YouTube" };
+    if (raw && looksLikeImage(raw)) return { type: "image", src: raw, cap: "내가 붙인 사진", credit: "외부 이미지" };
+    if (pendingMotion) return { type: "motion", kind: pendingMotion, title: (MOTIONS.filter((x) => x.kind === pendingMotion)[0] || {}).title || "움짤", tag: "LOOP" };
+    return null;
+  }
+
+  function clearMediaInput() {
+    wMedia.value = "";
+    pendingMotion = null;
+    $$("#motionPicker button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    paintMediaPreview();
+  }
+
+  if (wMedia) {
+    wMedia.addEventListener("input", function () { pendingMotion = null; $$("#motionPicker button").forEach((b) => b.setAttribute("aria-pressed", "false")); paintMediaPreview(); });
+    wMedia.addEventListener("paste", function () { setTimeout(paintMediaPreview, 30); });
+    $("#motionPicker").addEventListener("click", function (e) {
+      const b = e.target.closest("[data-motion]");
+      if (!b) return;
+      const on = b.getAttribute("aria-pressed") === "true";
+      $$("#motionPicker button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      pendingMotion = on ? null : b.dataset.motion;
+      if (pendingMotion) { wMedia.value = ""; b.setAttribute("aria-pressed", "true"); }
+      paintMediaPreview();
+    });
+    wPreview.addEventListener("click", function (e) {
+      if (e.target.closest("[data-pv-clear]")) clearMediaInput();
+    });
+  }
+
   /* --- write modal --- */
   const writeModal = $("#writeModal");
   function openWrite(presetCat) {
@@ -1771,6 +2745,7 @@ a{color:inherit;text-decoration:none}
     const title = $("#wTitle").value.trim();
     const tagsRaw = $("#wTags").value;
     const body = $("#wBody").value.trim();
+    const media = resolveMediaInput();
 
     let ok = true;
     const mark = (id, good) => {
@@ -1783,18 +2758,18 @@ a{color:inherit;text-decoration:none}
     if (!ok) return;
 
     if (cat === "adult" && !verified) {
-      pendingDraft = { cat: cat, title: title, tagsRaw: tagsRaw, body: body };
+      pendingDraft = { cat: cat, title: title, tagsRaw: tagsRaw, body: body, media: media };
       gateTarget = "write";
       closeModal(writeModal);
       openGate();
       return;
     }
-    commitPost(cat, title, tagsRaw, body);
+    commitPost(cat, title, tagsRaw, body, media);
   });
 
   let pendingDraft = null;
 
-  function commitPost(cat, title, tagsRaw, body) {
+  function commitPost(cat, title, tagsRaw, body, media) {
     const tags = tagsRaw.split(/[,\n]/).map((t) => t.trim().replace(/^#/, "")).filter(Boolean).slice(0, 5);
     const post = {
       id: "u" + (state.nextId++),
@@ -1810,6 +2785,7 @@ a{color:inherit;text-decoration:none}
       liked: false,
       comments: []
     };
+    if (media) post.media = media;
     state.posts.unshift(post);
     save();
 
@@ -1817,6 +2793,7 @@ a{color:inherit;text-decoration:none}
     $("#wTitle").value = "";
     $("#wTags").value = "";
     $("#wBody").value = "";
+    clearMediaInput();
     $$("#writeForm .field").forEach((f) => f.classList.remove("invalid"));
     closeModal(writeModal);
 
@@ -1865,7 +2842,7 @@ a{color:inherit;text-decoration:none}
     if (wasWrite && pendingDraft) {
       const d = pendingDraft;
       pendingDraft = null;
-      commitPost(d.cat, d.title, d.tagsRaw, d.body);
+      commitPost(d.cat, d.title, d.tagsRaw, d.body, d.media);
       toast("성인 인증 완료 · 19+ 카테고리에 등록했어요 🤫");
       return;
     }
@@ -1909,11 +2886,35 @@ a{color:inherit;text-decoration:none}
   });
 
   /* =========================================================
+     미디어 라운지 이벤트
+     ========================================================= */
+  function setLoungePanel(name) {
+    $$(".lounge-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.lpanel === name)));
+    $$(".lounge-panel").forEach((p) => p.classList.toggle("active", p.dataset.lpanel === name));
+  }
+  $$(".lounge-tabs button").forEach((b) => b.addEventListener("click", function () { setLoungePanel(b.dataset.lpanel); }));
+  document.addEventListener("click", function (e) {
+    const j = e.target.closest("[data-lpanel-jump]");
+    if (j) setLoungePanel(j.dataset.lpanelJump);
+  });
+  $$("#videoFilter button").forEach((b) => b.addEventListener("click", function () {
+    videoCat = b.dataset.vcat;
+    $$("#videoFilter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderVideoGrid();
+  }));
+  $("#lbPrev").addEventListener("click", function (e) { e.stopPropagation(); openLightbox(lbIndex - 1); });
+  $("#lbNext").addEventListener("click", function (e) { e.stopPropagation(); openLightbox(lbIndex + 1); });
+
+  /* =========================================================
      Init
      ========================================================= */
   buildTicker();
   renderTagRank();
   renderVote();
+  renderFeature();
+  renderVideoGrid();
+  renderMotionGrid();
+  renderPhotoWall();
   render();
 
   // 저장값 보정

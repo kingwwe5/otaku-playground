@@ -621,6 +621,7 @@ a{color:inherit;text-decoration:none}
 
 /* =========================================================
    v0.3 — VTuber 카테고리 & 미디어 (사진·영상·움짤)
+   v0.4 — 12/1 정기 업데이트: 첫눈 모션·오늘의 글·월드컵 5라운드
    ========================================================= */
 :root{
   --violet:#8b5cf6;
@@ -790,6 +791,14 @@ a{color:inherit;text-decoration:none}
 .mo-stars .mo-moon{position:absolute;right:26px;top:22px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e0,#ffe9a3 70%,#ffd36a);box-shadow:0 0 26px rgba(255,214,120,.65)}
 .mo-stars .mo-st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:moStarFall linear infinite;box-shadow:0 0 6px rgba(255,255,255,.9)}
 @keyframes moStarFall{0%{transform:translate3d(0,-14px,0);opacity:0}12%{opacity:1}100%{transform:translate3d(-18px,150px,0);opacity:0}}
+/* 9. 첫눈 루프 (12월 특집) */
+.mo-snow{background:linear-gradient(180deg,#3a3157,#544a78 55%,#7b6ea6)}
+.mo-snow .mo-sn{position:absolute;top:-12px;color:#fff;line-height:1;animation:moSnowFall linear infinite;text-shadow:0 0 7px rgba(255,255,255,.8);opacity:.92}
+@keyframes moSnowFall{0%{transform:translate3d(0,-16px,0) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(-14px,180px,0) rotate(220deg);opacity:.15}}
+.mo-snow .mo-cal{position:relative;z-index:2;background:#fffdf8;border-radius:12px;padding:7px 13px 8px;text-align:center;box-shadow:0 14px 24px -16px rgba(28,20,48,.9);border:1.5px solid rgba(255,255,255,.9)}
+.mo-snow .mo-cal b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#c2456b}
+.mo-snow .mo-cal em{display:block;font-style:normal;font-size:19px;font-weight:900;color:#3a3157;letter-spacing:.02em}
+.mo-snow .mo-cal i{display:block;font-style:normal;font-size:9px;font-weight:800;color:#8a7fae;letter-spacing:.06em}
 /* 5. 픽셀 댄스 */
 .mo-pixel{background:linear-gradient(180deg,#1b1330,#2b1d4a)}
 .mo-pixel .mo-eq{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 18px}
@@ -1021,7 +1030,7 @@ a{color:inherit;text-decoration:none}
     <div class="hero-stats">
       <div class="stat">
         <div class="stat-k">Today Posts</div>
-        <div class="stat-v">214<small>개</small> <span class="up">▲ 12%</span></div>
+        <div class="stat-v">231<small>개</small> <span class="up">▲ 8%</span></div>
       </div>
       <div class="stat">
         <div class="stat-k">Playing Now</div>
@@ -1037,7 +1046,7 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="stat span2">
         <div class="stat-k">Hot Right Now</div>
-        <div class="stat-v"><b>#이세계아이돌</b> · <b>#프리렌</b> · <b>#아메카지</b> 태그가 지금 난리 났어요</div>
+        <div class="stat-v"><b>#로우키</b> · <b>#AGF2026</b> · <b>#약사의혼잣말</b> 태그가 지금 난리 났어요</div>
       </div>
     </div>
   </div>
@@ -1151,7 +1160,7 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="card-body">
         <div class="round-line">
-          <span id="roundLabel">ROUND 1 / 3</span>
+          <span id="roundLabel">ROUND 1 / 5</span>
           <span class="bar"><i id="roundBar" style="width:33%"></i></span>
           <span id="roundTag">예선</span>
         </div>
@@ -1235,7 +1244,7 @@ a{color:inherit;text-decoration:none}
         <button type="button" id="footAdult">19+ 성인존</button>
         <button type="button" id="footReset">데모 데이터 초기화</button>
       </div>
-      <div class="foot-note">PROTOTYPE v0.3 · LOCAL STORAGE · NO BUILD TOOLS</div>
+      <div class="foot-note">PROTOTYPE v0.4 · LOCAL STORAGE · NO BUILD TOOLS</div>
     </div>
   </div>
 </footer>
@@ -1289,6 +1298,7 @@ a{color:inherit;text-decoration:none}
             <button type="button" data-motion="stars">별빛</button>
             <button type="button" data-motion="chat">채팅폭주</button>
             <button type="button" data-motion="lp">LP스핀</button>
+            <button type="button" data-motion="snow">첫눈</button>
           </div>
           <div class="hint">유튜브 링크는 자동으로 영상 카드가 되고, 이미지 주소는 사진 카드가 됩니다. 첨부는 이 브라우저에만 저장돼요.</div>
         </div>
@@ -1440,7 +1450,7 @@ a{color:inherit;text-decoration:none}
      State & storage
      ========================================================= */
   const KEY = "otaku-playground:v2";
-  const STATE_V = 3;
+  const STATE_V = 4;
   const CAT_LABEL = { all: "전체", anime: "애니 · 만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
   const CAT_BADGE = { anime: "애니·만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
   const MODE_LABEL = { all: "ALL", anime: "ANIME", vtuber: "VTUBER", fashion: "FASHION", free: "FREE TALK", adult: "19+" };
@@ -1453,7 +1463,14 @@ a{color:inherit;text-decoration:none}
      유튜브 ID는 전부 공식 채널 oEmbed로 확인한 실제 영상입니다.
      ========================================================= */
   const VIDEOS = [
-    { id: "nz2_gNQDiVM", cat: "vtuber", title: "이세계아이돌 'STARGAZERS' Official MV", ch: "왁타버스 WAKTAVERSE", flag: "OFFICIAL MV", note: "이번 주 미디어 픽 · 뮤비 한 편이 단편영화급", pick: true },
+    { id: "e5CWgZVzsvQ", cat: "vtuber", title: "플레이브 X 라이즈 'Lowkey' MV", ch: "SMTOWN", flag: "OFFICIAL MV", note: "12/1 미디어 픽 · 차원 이동 컨셉 협업곡", pick: true },
+    { id: "1riTxHHBTX4", cat: "anime", title: "극장판 약사의 혼잣말 본예고 (주제가 ver.)", ch: "TOHO animation", flag: "공식 예고", note: "12월 11일 개봉 · 주제가 米津玄師" },
+    { id: "oAmCTknTA6I", cat: "anime", title: "레이 건 Official Trailer #2", ch: "Netflix", flag: "공식 예고", note: "브래드 버드 신작 · 12/18 넷플릭스" },
+    { id: "y-klhPVFblg", cat: "vtuber", title: "이세계아이돌 'REBELS' Official MV", ch: "ISEGYE IDOL", flag: "OFFICIAL MV", note: "미니 2집 Across Dimensions 타이틀" },
+    { id: "t_SuSzu3A08", cat: "anime", title: "'와자모노가타리 카렌 오거' 1차 PV", ch: "アニプレックス チャンネル", flag: "공식 PV", note: "12월 31일 21시 방송 · 주제가 무라사키 이마" },
+    { id: "U7q4U9jKe_Y", cat: "fashion", title: "2026 겨울 코디 7가지", ch: "남자 패션 날로먹기 - 산탈", flag: "LOOKBOOK", note: "아우터 하나로 일주일 우려내기" },
+    { id: "mkJRSPYjX8k", cat: "vtuber", title: "이세계아이돌 'REBELS' 릴레이댄스 (4K)", ch: "M2", flag: "DANCE", note: "두 소절만 따라 해도 숨차는 안무" },
+    { id: "nz2_gNQDiVM", cat: "vtuber", title: "이세계아이돌 'STARGAZERS' Official MV", ch: "왁타버스 WAKTAVERSE", flag: "OFFICIAL MV", note: "지난주 미디어 픽 · 뮤비 한 편이 단편영화급" },
     { id: "P-YPtYkViKM", cat: "anime", title: "장송의 프리렌 2기 티저 PV", ch: "TOHO animation", flag: "공식 PV", note: "2026년 1월 16일 방송 시작", pick: true },
     { id: "cFm8fTRW_so", cat: "vtuber", title: "플레이브 '기다릴게' M/V", ch: "PLAVE", flag: "OFFICIAL MV", note: "3D 보이그룹의 보컬을 그대로 믿게 되는 곡", pick: true },
     { id: "v4yLeNt-kCU", cat: "anime", title: "체인소 맨 본예고 (Main Trailer)", ch: "MAPPA CHANNEL", flag: "공식 예고", note: "OP는 켄시 요네즈 'KICKBACK'" },
@@ -1478,7 +1495,8 @@ a{color:inherit;text-decoration:none}
     { kind: "pixel", title: "픽셀 댄스 파티", tag: "BEAT" },
     { kind: "glitch", title: "글리치 홀로그램", tag: "GLITCH" },
     { kind: "lp", title: "LP 스핀", tag: "MUSIC" },
-    { kind: "chat", title: "채팅 폭주", tag: "LIVE" }
+    { kind: "chat", title: "채팅 폭주", tag: "LIVE" },
+    { kind: "snow", title: "12월의 첫눈", tag: "DEC" }
   ];
 
   const PHOTOS = [
@@ -1491,7 +1509,12 @@ a{color:inherit;text-decoration:none}
     { src: "assets/gallery_figures.jpg", cap: "굿즈 진열장 (먱지 없음)", sub: "AI 생성 이미지" },
     { src: "assets/post_cinema.jpg", cap: "극장 가고 싶은 밤", sub: "AI 일러스트" },
     { src: "assets/vtuber_stage.jpg", cap: "버튜버 3D 라이브 무대", sub: "AI 생성 이미지" },
-    { src: "assets/vtuber_mic.jpg", cap: "커버곡 녹음 부스", sub: "AI 일러스트" }
+    { src: "assets/vtuber_mic.jpg", cap: "커버곡 녹음 부스", sub: "AI 일러스트" },
+    { src: "assets/post_agf_booth.jpg", cap: "크리스마스 부스 상상도 (AGF 무드)", sub: "AI 생성 이미지" },
+    { src: "assets/post_winter_room.jpg", cap: "12월 첫날의 방", sub: "AI 일러스트" },
+    { src: "assets/post_apothecary_cafe.jpg", cap: "약선탕과 두화, 카페 무드", sub: "AI 일러스트" },
+    { src: "assets/post_haikyu_cafe.jpg", cap: "배구공과 멜론팬케이크", sub: "AI 일러스트" },
+    { src: "assets/post_chalk_door.jpg", cap: "분필로 그린 문", sub: "AI 일러스트" }
   ];
 
   // 기존 시드 글에 붙는 미디어
@@ -1702,6 +1725,175 @@ a{color:inherit;text-decoration:none}
     }
   ];
 
+  // 2026-12-01(화) 정기 업데이트 — 오늘 새로 올린 글
+  const TODAY_SEEDS = [
+    {
+      id: "v9", cat: "vtuber", pinned: true, author: "차원이동러", avatar: "차", av: 3,
+      title: "라이즈 X 플레이브 'Lowkey' — 하루 만에 100만 뷰, 차원 이동 컨셉이 다 했다",
+      body: "어제 낮 12시에 나온 협업 싱글입니다. UK 개러지 리듬에 묵직한 베이스, 하우스 기반 댄스곡인데 두 팀의 음색이 부딫혀도 안 부서지고 오히려 중간에서 딱 맞물려요.\n\nMV는 워프 장치가 고장 나 낯선 세계에 불시착한 두 팀이 서로를 발견하고 같은 리듬으로 움직이는 이야기입니다. 곡이 풀리는 타이밍이랑 장면이 같이 가서, 영상 보고 나면 다시는 안 보고 넘기기가 어렵습니다.\n\n공개 하루 만에 100만 뷰를 넘겼고(집계 기준), 플레이브는 지금 재정비 기간(11/23~12/13)이라 라이브로는 못 보지만 이 곡 하나로 12월을 버티게 해줬어요. 12월 14일 활동 재개, 1월 고척돔 앙코르까지 예약.",
+      tags: ["플레이브", "라이즈", "로우키"],
+      createdAt: mins(24), likes: 318, liked: false,
+      media: { type: "youtube", id: "e5CWgZVzsvQ", title: "PLAVE X RIIZE 'Lowkey' MV", ch: "SMTOWN" },
+      comments: [
+        { author: "밤샘요정", avatar: "밤", av: 1, text: "고장 난 워프 장치라는 설정부터가 두 세계를 이어붙이기 위한 명분인데 그게 별로 억지스럽지 않게 보이네요", createdAt: mins(16) },
+        { author: "홀로홀릭", avatar: "홀", av: 4, text: "재정비 중인데 선물을 이렇게 주면 팬은 그냥 웁니다 ㅠㅠ 고척 고고", createdAt: mins(9) }
+      ]
+    },
+    {
+      id: "v10", cat: "vtuber", author: "현장러", avatar: "현", av: 5,
+      title: "AGF 2026 D-3 — 이세돌 6명 총출동, SOOP 부스는 크리스마스로 간다",
+      body: "12월 4일부터 6일까지 킨텍스 제1전시장 1~5홀입니다. 참가사 106곳으로 지난해보다 약 49% 늘어 역대 최대 규모래요.\n\nSOOP 부스에는 버추얼 스트리머 28명 라인업에 이세계아이돌 6명 전원이 이름을 올렸습니다. 부스는 메인 무대·음악 감상·굿즈 전시·네 컷 사진 네 구역으로 나뉘고, 음악 감상 구역에서는 캐럴 앨범 'SOOP VIRTUALLY' 수록곡을 들을 수 있어요. 22명이 두 곡(Christmas Light / Winter Sign)을 나눠 불렀고, 12월 4일 정식 발매됩니다.\n\n스마트폰을 태그하면 앨범이 재생되는 NFC 키링 굿즈도 나오고, 굿즈 사전 예약은 숲토어에서 6일까지. 개막 전날인 3일 18시에는 '소드 아트 온라인' 같이보기 전야제도 열립니다. 현장 가시는 분들은 네 컷 사진 줄부터 생각하세요.",
+      tags: ["AGF2026", "이세계아이돌", "버추얼스트리머"],
+      createdAt: mins(46), likes: 244, liked: false,
+      media: { type: "image", src: "assets/post_agf_booth.jpg", cap: "크리스마스 테마 부스 상상도 (AI 생성 이미지)", credit: "AI 생성 이미지" },
+      comments: [
+        { author: "키링수집광", avatar: "키", av: 2, text: "NFC 키링은 처음 보는 형태네요. 태그만 해도 재생되는 거면 진짜 굴릴 수 있겠다", createdAt: mins(33) },
+        { author: "입덕안내소", avatar: "입", av: 2, text: "금요일 오전에 갈 건데 1홀부터 도는 게 나을까요?", createdAt: mins(21) }
+      ]
+    },
+    {
+      id: "v11", cat: "vtuber", author: "안무분석러", avatar: "안", av: 4,
+      title: "'REBELS' 릴레이댄스 4K — 두 소절만 따라 해도 숨찹니다",
+      body: "11월 9일 나온 미니 2집 'Across Dimensions' 타이틀곡. 올드스쿨 록 위에 피아노 리프가 계속 반복되는데, 그 반복이 안 지겹게 하는 게 안무 쪽 일이라는 걸 영상 보고 알았어요.\n\n릴레이댄스는 멤버가 바뀔 때마다 동작이 미묘하게 달라지는 걸 비교하는 재미가 있는데, 이 곡은 후렴 진입 동작이 거의 정해져 있어서 오히려 따라 하기 좋습니다. 문제는 그 다음 두 소절입니다.",
+      tags: ["이세계아이돌", "릴레이댄스", "REBELS"],
+      createdAt: mins(120), likes: 176, liked: false,
+      media: { type: "youtube", id: "mkJRSPYjX8k", title: "[릴레이댄스] 이세계아이돌(ISEGYE IDOL) - REBELS (4K)", ch: "M2" },
+      comments: [
+        { author: "무대뽀개기", avatar: "무", av: 4, text: "후렴 동작이 고정된 팀은 릴레이댄스에서 진짜 유리합니다", createdAt: mins(95) }
+      ]
+    },
+    {
+      id: "a4", cat: "anime", author: "방송알람", avatar: "방", av: 2,
+      title: "오늘 17시 20분, EBS에 AI 애니 5편이 온다 (429편 중 5편)",
+      body: "오늘부터 EBS 1TV가 '2026 생성형 AI 애니메이션 시리즈 공동제작 프로젝트' 선정작 5편을 화~목 17:20~17:50에 몰아서 틀어줍니다. 429편이 들어와서 5편이 남았으니 약 86대 1이에요.\n\n첫날인 오늘은 17:20 '코코니니 동화탐험대'(3D 뮤지컬), 17:35 '밤이 들려주는 이야기'(펠트 인형·색연필·클레이·민화를 회차마다 섞는 구성). 내일은 '유포리아 퀘스트'와 스톱모션 '고양이서점 모노북스'가 나옵니다. '노란 양말 포포'는 2027년 3월로 미뤄졌고요.\n\nAI로 다섯 편을 만들었다는 말보다, 만드는 방식이 회차마다 다르다는 쪽이 더 궁금합니다. 결과물이 'AI 티'를 어떻게 넘는지가 관전 포인트예요.",
+      tags: ["EBS", "생성형AI", "2026신작"],
+      createdAt: mins(38), likes: 149, liked: false,
+      media: { type: "image", src: "assets/post_winter_room.jpg", cap: "TV 앞에서 보기 딱 좋은 겨울 방 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: [
+        { author: "채널고정", avatar: "채", av: 3, text: "17시 20분이면 하교·퇴근 러시인데 다시보기라도 나와야 합니다", createdAt: mins(27) },
+        { author: "작화감별", avatar: "작", av: 1, text: "기법이 회차마다 다르다니 그건 좀 끌리네요. 민화 스타일은 처음 보겠다", createdAt: mins(14) }
+      ]
+    },
+    {
+      id: "a5", cat: "anime", author: "극장가기사", avatar: "극", av: 3,
+      title: "'레이 건' 12월 4일 극장, 18일 넷플릭스 — 브래드 버드의 1939년 미래도시",
+      body: "'인크레더블'·'라따뚜이'의 브래드 버드 감독 신작입니다. 2차 대전이 없었다는 가상의 1939년, 인간과 외계인이 같이 사는 도시 메트로피아가 무대예요.\n\n사설탐정 레이먼드 건은 샘 록웰, 외눈박이 외계인 파트너 아이라 카독은 톰 웨이츠, 사건의 중심에 선 멀티미디어 스타 비너스 노바는 스칼렛 요한슨입니다. 예고 두 편을 보면 '탐정 누아르를 애니로 하면 이렇게 된다'는 걸 대사 톤부터 보여줍니다.\n\n넷플릭스 공지는 일부 극장·70mm가 12월 4일, 넷플릭스 공개가 12월 18일. 국내는 12월 2일 일부 극장 개봉 보도가 있어서 극장 정보는 한 번 더 확인하세요.",
+      tags: ["레이건", "브래드버드", "넷플릭스"],
+      createdAt: mins(64), likes: 132, liked: false,
+      media: { type: "youtube", id: "oAmCTknTA6I", title: "Ray Gunn | Official Trailer #2 | Netflix", ch: "Netflix" },
+      comments: [
+        { author: "원작파", avatar: "원", av: 4, text: "탐정 누아르 좋아하면 예고만 봐도 취향 확실합니다. 70mm로 볼 수 있으면 좋겠다", createdAt: mins(48) }
+      ]
+    },
+    {
+      id: "a6", cat: "anime", author: "약초덕후", avatar: "약", av: 1,
+      title: "'극장판 약사의 혼잣말' 12월 11일 — 주제가가 요네즈 켄시 '봄이 켜지다'",
+      body: "원작자 히나타 나츠가 쓴 완전 신작 스토리 '망비의 비보'입니다. 5년 전 죽은 중급비의 유해를 고향으로 돌려보내러 가는 길에 남쪽 수상도시 미난주에 도착하고, 유해의 비밀과 숨겨진 보물, 그 열쇠를 쥔 소년이 한꺼번에 얽힙니다.\n\n본예고에 주제가 米津玄師 '春が灯り'가 들어간 버전이 올라왔는데, 이 조합은 반칙이에요. 화려한 궁중 대신 물 위의 도시와 동굴, 화살이 날아다니는 배경으로 바뀐 것도 시리즈 안에서 꽤 큰 변화라서 극장에서 봐야 할 이유가 하나 더 생겼습니다.\n\n개봉은 12월 11일 금요일.",
+      tags: ["약사의혼잣말", "극장판", "요네즈켄시"],
+      createdAt: mins(96), likes: 187, liked: false,
+      media: { type: "youtube", id: "1riTxHHBTX4", title: "『劇場版 薬屋のひとりごと 亡妃の秘宝』主題歌入り本予告", ch: "TOHO animation" },
+      comments: [
+        { author: "사쿠라모찌", avatar: "사", av: 2, text: "주제가 입힌 예고는 진짜 몇 번을 돌려보게 되네요", createdAt: mins(72) }
+      ]
+    },
+    {
+      id: "a7", cat: "anime", author: "연말방송러", avatar: "연", av: 4,
+      title: "12월 31일 21시 '와자모노가타리 카렌 오거' — 주제가는 무라사키 이마 '셸터'",
+      body: "모노가타리 시리즈 오프&몬스터 시즌 최신작이 12월 31일 밤에 나옵니다. 고1이 된 아라라기 카렌이 공수도 사부에게 산에 들어가라는 말을 듣고 오가삼산으로 향하는 이야기예요.\n\n1차 PV에 무라사키 이마의 신곡 '셸터'가 처음 실렸고, 음원은 12월 18일 0시 공개. 본편 컷과 노래가 같이 흘러서 보는 내내 '이건 12월 31일에 봐야 한다'는 생각만 들었습니다.\n\n시리즈는 원래부터 연말에 몰아서 틀어주는 편이라, 31일 밤은 도라에몽(오전) → 모노가타리(밤)로 이어지는 편성이 됩니다. 연말에 집에 있어야 하는 이유가 또 하나 늘었네요.",
+      tags: ["모노가타리", "와자모노가타리", "2026신작"],
+      createdAt: mins(150), likes: 118, liked: false,
+      media: { type: "youtube", id: "t_SuSzu3A08", title: "『業物語 かれんオウガ』 第1弾PV｜〈物語〉シリーズ オフ&モンスターシーズン", ch: "アニプレックス チャンネル" },
+      comments: []
+    },
+    {
+      id: "fa3", cat: "fashion", author: "카페순례자", avatar: "카", av: 3,
+      title: "약사의 혼잣말 카페 12월 11일 개막 — 예약금 660엔, 메뉴는 약선탕과 두화",
+      body: "도쿄 이케부쿠로·나고야·오사카는 12월 11일부터 2027년 1월 17일까지, 후쿠오카는 12월 18일부터 2월 7일까지입니다. 예약은 1건에 4석까지, 예약금 660엔이고 예약자에게는 티켓 모양 카드가 나옵니다.\n\n메뉴는 만두 3종(각건·유림계·새우칠리) 중에 고르는 플레이트와 약선탕/마라탕 1,990엔, 행인 디저트 1,790엔, '달의 군주' 두화 1,690엔, 타피오카 말차·자색고구마 라떼 각 1,090엔. 굿즈는 랜덤 캔배지 605엔부터 시작합니다.\n\n같은 날부터 然花抄院이 콜라보 찻집 메뉴를 열고 12시부터 온라인 수주를 받는데, 백미항(百味簞笥)을 닮은 통에 담은 호박당 초콜릿이 제일 눈에 들어옵니다.",
+      tags: ["약사의혼잣말", "콜라보카페", "굿즈"],
+      createdAt: mins(88), likes: 141, liked: false,
+      media: { type: "image", src: "assets/post_apothecary_cafe.jpg", cap: "약선탕과 두화, 공예차 무드 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: [
+        { author: "굿즈수집가", avatar: "굿", av: 2, text: "약선탕에 구기자 들어간다는 부분이 진짜 약사답네요. 예약 알람 맞춰뒀습니다", createdAt: mins(70) },
+        { author: "지갑탈곡기", avatar: "지", av: 1, text: "항공권이랑 같이 계산해 봤는데 답이 안 나와서 일단 다이어리만 닫았습니다", createdAt: mins(52) }
+      ]
+    },
+    {
+      id: "fa4", cat: "fashion", author: "배구덕후", avatar: "배", av: 2,
+      title: "하이큐 '볼과 함께 카페' 12월 24일 개막 — 예약은 4일 18시",
+      body: "하라주쿠·우메다 KITTE·센다이 이온몰 신리후에서 12월 24일부터 2월 7일까지. 코트 밖에서도 공과 같이 지내는 캐릭터들의 신작 일러스트로 꾸민 카페입니다.\n\n메뉴는 히나타 데리야키 치킨 스테이크, 카게야마 블루베리 프렌치토스트, 오이카와 멜론팬케이크, 켄마 가파오라이스, 우시지마 포크카츠, 보쿠토 피스타치오 초코와플 — 전부 1,890엔입니다. 드링크는 990엔이고 주문하면 캐릭터 코스터가 나와요.\n\n예약은 4일 18시 오픈, 예약금 880엔(식사권 550 + 시스템 수수료 330). I.G 스토어 온라인 판매는 24일 12시부터라서 현장에서 못 산 사람도 살 길은 있습니다.",
+      tags: ["하이큐", "콜라보카페", "예약"],
+      createdAt: mins(160), likes: 112, liked: false,
+      media: { type: "image", src: "assets/post_haikyu_cafe.jpg", cap: "배구공과 멜론팬케이크와 오렌지 드링크 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: [
+        { author: "켄마의푸딩", avatar: "켄", av: 3, text: "가파오라이스가 켄마 메뉴인 게 너무 웃기고 어울립니다. 4일 18시 알람 세팅 완료", createdAt: mins(130) }
+      ]
+    },
+    {
+      id: "fa5", cat: "fashion", author: "팝업탐험대", avatar: "팝", av: 5,
+      title: "12월 첫날 팝업 달력 — 이번 주에 끝나는 곳부터 가자",
+      body: "화산귀환 팝업(용산 도파민스테이션)은 12월 9일까지입니다. 진격의 거인 The Final Season(AK플라자 홍대 4층)과 은하특급 밀키☆서브웨이(새틀라이트 플러스)는 12월 3일까지라 이번 주 안에 결정해야 해요. 은하특급은 3만 원 이상 구매하면 랜덤 카드 한 장.\n\n이미 끝났거나 곧 끝나는 곳도 있습니다. 홍대 주술회전 콜라보 카페는 오늘(1일) 종료, 마도카 페어는 2일까지.\n\n연말은 마감이 몰려 있어서 '언제든 가겠지' 하면 못 갑니다. 이번 주 → 다음 주 → 연말로 나눠서 세 곳만 정해두고 다니세요.",
+      tags: ["팝업스토어", "12월일정", "굿즈"],
+      createdAt: mins(110), likes: 98, liked: false,
+      media: { type: "motion", kind: "neon", title: "마감 임박 네온", tag: "D-DAY" },
+      comments: []
+    },
+    {
+      id: "fa6", cat: "fashion", author: "겨울코디중", avatar: "겨", av: 4,
+      title: "블프 끝나기 전에 저장하는 겨울 코디 7가지 (영상 하나로 정리)",
+      body: "무신사 블랙프라이데이 할인은 12월 2일까지입니다. 그 전에 코디를 정해두면 '싼 걸 사고 안 입는' 일이 줄어요.\n\n영상은 아우터 하나로 일주일을 우려내는 구성입니다. 아메카지·스트릿·컨템을 한 번씩 섞어 주는데, 겨울에는 결국 아우터와 신발에서 승부가 나고 안쪽은 무채색으로만 채워도 된다는 게 이 영상의 요약이에요.\n\n앤드지가 정혁과 함께 만든 '7 Days & 7 Looks'도 같은 논리(코트 하나를 출근·주말에 나눠 입기)라 같이 보면 정리가 빨리 됩니다.",
+      tags: ["겨울코디", "블프", "아메카지"],
+      createdAt: mins(210), likes: 87, liked: false,
+      media: { type: "youtube", id: "U7q4U9jKe_Y", title: "올건울은 이렇게만 돌려입을겁니다 | 2026 겨울 코디 7가지", ch: "남자 패션 날로먹기 - 산탈" },
+      comments: [
+        { author: "아메카지장인", avatar: "아", av: 3, text: "아우터 하나로 일주일이 진짜 정답입니다. 안쪽은 무채색으로만 돌리면 실패가 없어요", createdAt: mins(180) }
+      ]
+    },
+    {
+      id: "fr4", cat: "free", author: "비밀도구수집가", avatar: "비", av: 1,
+      title: "도라에몽 '출입구 초크'가 애니가 됐다 — 30년 전 원작자 메모에서",
+      body: "12월 31일 오전 8시 TV아사히 연말 1시간 특별편입니다. 후지코 F. 후지오가 애니메이션용으로 적어 둔 비밀도구 메모 중 하나가 처음으로 방송용 작품이 됐어요.\n\n벽에 문을 그리면 세계 어딘가의 '닮은 문'과 연결되는 도구입니다. 목적지를 정하는 어디로든 문과 달리, 어디로 이어질지 모른다는 게 이 이야기의 장치예요. 그림 실력이 문제인 진구의 문은 퉁퉁이 방으로 이어진다고 합니다.\n\n그 메모는 가와사키 후지코 F. 후지오 박물관 개관 15주년 전시 '도라에모~옹!'에서 처음 공개된 거랍니다. 원화 이외의 메모가 방송이 되는 건 꽤 드문 일이라, 30년 넘게 남아 있던 아이디어가 이렇게 살아나는 게 좀 좋네요. 같은 날 '할머니의 추억', '메르헨랜드 입장권'도 같이 나옵니다.",
+      tags: ["도라에몽", "연말특집", "추억"],
+      createdAt: mins(72), likes: 163, liked: false,
+      media: { type: "image", src: "assets/post_chalk_door.jpg", cap: "분필로 그린 문 (AI 일러스트)", credit: "AI 일러스트" },
+      comments: [
+        { author: "무한도전덕후", avatar: "무", av: 1, text: "그림 실력이 문제인 진구라니 30년째 안 변한 게 웃프네요", createdAt: mins(58) },
+        { author: "새벽감성", avatar: "새", av: 4, text: "메모가 전시되던 시점이 7월이었는데 그게 방송까지 온 거군요. 이런 뉴스가 제일 좋습니다", createdAt: mins(41) }
+      ]
+    },
+    {
+      id: "fr5", cat: "free", author: "연말연차", avatar: "연", av: 2,
+      title: "12월 1일인데 12월 일정이 벌써 꽉 찾습니다 (연차 고민 중)",
+      body: "정리하면 이렇습니다. 4일 AGF, 11일 약사의 혼잣말, 18일 레이 건, 31일 도라에몽·모노가타리. 여기에 팝업 마감이 겹치고 회식까지 들어오니 주말이 남아나질 않아요.\n\n저는 4일과 31일만 사수하고 나머지는 집에서 보기로 했습니다. 집에서 보면 교통비 0원이니까 그 돈으로 굿즈 살 수 있고요.\n\n여러분 12월 달력은 어떻게 짰나요? 연차 쓸 날 추천받습니다.",
+      tags: ["12월시작", "연말계획", "덕질일정"],
+      createdAt: mins(30), likes: 106, liked: false,
+      media: { type: "motion", kind: "snow", title: "12월의 첫눈", tag: "DEC" },
+      comments: [
+        { author: "심야감상", avatar: "심", av: 1, text: "31일은 오전 도라에몽 밤 모노가타리로 하루가 완성됩니다. 그날만 연차 반차냈어요", createdAt: mins(19) },
+        { author: "통장잔고0원", avatar: "통", av: 3, text: "연차보다 중요한 건 잔고인데 이미 불가능합니다", createdAt: mins(11) }
+      ]
+    },
+    {
+      id: "ad6", cat: "adult", author: "월간노트", avatar: "월", av: 2,
+      title: "[월간 노트] 12월 신작 훑는 세 기준 — 러닝타임·색온도·후반 10분",
+      body: "12월은 신작 수가 몰리는 달이라 취향 정리 기준이 없으면 시간만 날립니다. 저는 이 셋만 봅니다.\n\n1) 러닝타임이 90분 안쪽인지. 늘어지는 중반부를 참을 이유가거의 없어요. 2) 조명 색온도가 서사 톤과 붙어 있는지. 차분한 이야기에 붉은 조명이 깔리면 대체로 장식입니다. 3) 후반 10분에 대사가 줄어드는지. 말을 빼도 되는 곳에서 말을 빼는 팀은 수준이 다릅니다.\n\n이 게시판은 관찰만 적습니다. 묘사는 쓰지 않습니다.",
+      tags: ["월간노트", "연출", "리뷰법"],
+      createdAt: mins(140), likes: 63, liked: false,
+      media: { type: "safe", icon: "📊", label: "월간 관찰 노트", text: "작품 정보와 연출 관찰만 텍스트로 기록합니다." },
+      comments: [
+        { author: "연출관찰자", avatar: "연", av: 2, text: "3번은 진짜 맞습니다. 말 줄이는 용기는 배우기 어렵죠", createdAt: mins(110) }
+      ]
+    },
+    {
+      id: "ad7", cat: "adult", author: "성인존지기", avatar: "성", av: 4,
+      title: "[연말 결산] 올해 이 게시판에서 제일 많이 읽힌 글 유형 톱3",
+      body: "1위 조명·색보정 노트, 2위 러닝타임 구성 비판, 3위 안전 감상 가이드. 재미있는 건 품번을 가린 글이 더 오래 읽힌다는 점입니다. 정보는 남기고 자극은 빼는 쪽이 결국 살아남아요.\n\n반대로 마스킹 없이 올라온 글은 대부분 하루를 못 넘겼습니다. 내년에도 텍스트로만, 비방 없이, 작품 단위로 갑시다. 이 게시판이 조용히 오래 가는 게 목표예요.",
+      tags: ["결산", "리뷰법", "성인존"],
+      createdAt: mins(300), likes: 51, liked: false,
+      media: { type: "safe", icon: "🧾", label: "연말 결산 노트", text: "품번 마스킹·인물 비방 금지 규칙은 내년에도 그대로입니다." },
+      comments: []
+    }
+  ];
+
   const SEED_POSTS = [
     {
       id: "p1", cat: "anime", pinned: true, author: "무한도전덕후", avatar: "무", av: 1,
@@ -1825,7 +2017,7 @@ a{color:inherit;text-decoration:none}
 
   const ROUNDS = [
     {
-      id: "r1", label: "ROUND 1 / 4", tag: "예선", q: "이번 주 최애는?",
+      id: "r1", label: "ROUND 1 / 5", tag: "예선", q: "이번 주 최애는?",
       opts: [
         { nm: "프리렌", src: "《장송의 프리렌》", base: 52 },
         { nm: "마키마", src: "《체인소 맨》", base: 44 },
@@ -1834,7 +2026,7 @@ a{color:inherit;text-decoration:none}
       ]
     },
     {
-      id: "r2", label: "ROUND 2 / 4", tag: "버튜버전", q: "2026 최애 버튜버는?",
+      id: "r2", label: "ROUND 2 / 5", tag: "버튜버전", q: "2026 최애 버튜버는?",
       opts: [
         { nm: "이세계아이돌", src: "왁타버스 · 버추얼 아이돌", base: 61 },
         { nm: "플레이브", src: "버추얼 보이그룹", base: 48 },
@@ -1843,7 +2035,7 @@ a{color:inherit;text-decoration:none}
       ]
     },
     {
-      id: "r3", label: "ROUND 3 / 4", tag: "결승 진출", q: "최고의 힐링 캐릭터는?",
+      id: "r3", label: "ROUND 3 / 5", tag: "결승 진출", q: "최고의 힐링 캐릭터는?",
       opts: [
         { nm: "라이오스", src: "《던전밥》", base: 41 },
         { nm: "마루코", src: "《앵무새 상점》", base: 28 },
@@ -1852,19 +2044,31 @@ a{color:inherit;text-decoration:none}
       ]
     },
     {
-      id: "r4", label: "ROUND 4 / 4", tag: "파이널", q: "2026년 최고의 한 컷은?",
+      id: "r4", label: "ROUND 4 / 5", tag: "파이널", q: "2026년 최고의 한 컷은?",
       opts: [
         { nm: "검을 내려놓는 장면", src: "《프리렌》 2기", base: 46 },
         { nm: "빈 의자에 남은 온기", src: "《체인소 맨》", base: 38 },
         { nm: "새벽 편의점 앞", src: "《오늘도 딱히》", base: 21 },
         { nm: "불 꺼진 극장", src: "《앵무새 상점》", base: 17 }
       ]
+    },
+    {
+      id: "r5", label: "ROUND 5 / 5", tag: "12월 특집", q: "눈 오는 날 같이 코코아 마실 최애는?",
+      opts: [
+        { nm: "마오마오", src: "《약사의 혼잣말》", base: 44 },
+        { nm: "아이네", src: "이세계아이돌", base: 37 },
+        { nm: "라이오스", src: "《던전밥》", base: 28 },
+        { nm: "진구", src: "《도라에몽》", base: 19 }
+      ]
     }
   ];
 
   const TAGS = [
+    { name: "로우키", n: 1420, heat: 9 },
     { name: "프리렌", n: 3260, heat: 9 },
     { name: "이세계아이돌", n: 3120, heat: 9 },
+    { name: "AGF2026", n: 1180, heat: 8 },
+    { name: "약사의혼잣말", n: 1040, heat: 8 },
     { name: "2026신작", n: 2841, heat: 8 },
     { name: "오늘의TMI", n: 2317, heat: 8 },
     { name: "플레이브", n: 2148, heat: 8 },
@@ -1877,14 +2081,17 @@ a{color:inherit;text-decoration:none}
     { name: "홀로라이브", n: 1197, heat: 5 },
     { name: "품번리뷰", n: 1188, heat: 5 },
     { name: "코디", n: 940, heat: 4 },
-    { name: "힐링", n: 812, heat: 4 }
+    { name: "힐링", n: 812, heat: 4 },
+    { name: "하이큐", n: 760, heat: 5 },
+    { name: "레이건", n: 430, heat: 3 }
   ];
 
   function freshState() {
     const seeds = JSON.parse(JSON.stringify(SEED_POSTS)).map((p) => {
       if (SEED_MEDIA[p.id]) p.media = JSON.parse(JSON.stringify(SEED_MEDIA[p.id]));
       return p;
-    }).concat(JSON.parse(JSON.stringify(MEDIA_SEEDS)));
+    }).concat(JSON.parse(JSON.stringify(MEDIA_SEEDS)))
+      .concat(JSON.parse(JSON.stringify(TODAY_SEEDS)));
     return {
       v: STATE_V,
       nextId: 100,
@@ -1902,19 +2109,28 @@ a{color:inherit;text-decoration:none}
       const raw = localStorage.getItem(KEY);
       if (!raw) return freshState();
       const data = JSON.parse(raw);
-      // v2 → v3 : 사용자가 쓴 글·댓글·투표는 살리고, 새 미디어 시드와 버츄버 카테고리를 더한다
-      if (data && data.v === 2 && Array.isArray(data.posts)) {
+      // v2·v3 → v4 : 방문자가 쓴 글·댓글·투표는 살리고, 새 시드 글과 12/1 업데이트를 더한다
+      if (data && (data.v === 2 || data.v === 3) && Array.isArray(data.posts)) {
         const fresh = freshState();
         const mine = data.posts.filter((p) => p && /^u/.test(p.id));
-        const oldPick = data.vote && data.vote.myPick ? data.vote.myPick : [];
+        const oldPick = data.vote && Array.isArray(data.vote.myPick) ? data.vote.myPick : [];
         fresh.posts = mine.concat(fresh.posts);
         fresh.vote.myPick = fresh.vote.myPick.map((z, i) => (oldPick[i] === undefined ? null : oldPick[i]));
         try { localStorage.setItem(KEY, JSON.stringify(fresh)); } catch (e) {}
         return fresh;
       }
       if (!data || data.v !== STATE_V || !Array.isArray(data.posts)) return freshState();
-      // heal missing structures
-      if (!data.vote || !Array.isArray(data.vote.counts) || data.vote.counts.length !== ROUNDS.length) data.vote = freshState().vote;
+      // heal missing structures (라운드가 늘어나도 기존 표와 내 픽은 살린다)
+      if (!data.vote || !Array.isArray(data.vote.counts) || data.vote.counts.length !== ROUNDS.length) {
+        const oldCounts = data.vote && Array.isArray(data.vote.counts) ? data.vote.counts : [];
+        const oldPick = data.vote && Array.isArray(data.vote.myPick) ? data.vote.myPick : [];
+        const keepRound = data.vote && typeof data.vote.round === "number" ? data.vote.round : 0;
+        data.vote = {
+          round: Math.min(keepRound, ROUNDS.length - 1),
+          counts: ROUNDS.map((r, i) => (Array.isArray(oldCounts[i]) ? oldCounts[i] : r.opts.map((o) => o.base))),
+          myPick: ROUNDS.map((r, i) => (oldPick[i] === undefined ? null : oldPick[i]))
+        };
+      }
       data.posts = data.posts.filter((p) => p && p.id && p.cat);
       return data;
     } catch (e) {
@@ -1953,15 +2169,16 @@ a{color:inherit;text-decoration:none}
      ========================================================= */
   function buildTicker() {
     const items = [
-      ["🎤", "버튜버 스테이지 <b>오픈</b> · 이세계아이돌 · 플레이브"],
-      ["🎬", "미디어 라운지에서 <b>공식 PV</b> 바로 재생"],
-      ["🔥", "<b>프리렌 2기</b> 최종화 반응 폭발"],
-      ["🏆", "최애 월드컵 <b>ROUND 1</b> 진행 중"],
-      ["✨", "움짤 정류장에 <b>루프 모션 8종</b> 추가"],
+      ["🎤", "플레이브 X 라이즈 <b>Lowkey</b> 하루 만에 100만 뷰"],
+      ["🎬", "오늘 17:20 <b>EBS AI 애니</b> 5편 특별편성"],
+      ["🎪", "AGF 2026 <b>D-3</b> · 이세계아이돌 6명 총출동"],
+      ["🍵", "약사의 혼잣말 <b>콜라보 카페</b> 12/11 개막"],
+      ["🏆", "최애 월드컵 <b>ROUND 5</b> · 12월 특집 열렸어요"],
+      ["❄️", "움짤 정류장에 <b>첫눈 루프</b> 추가"],
       ["💬", "자유게시판에 <b>새벽 썰</b> 올라오는 중"],
       ["🛍️", "아메카지 코디 글이 <b>실시간 1위</b>"],
       ["🔞", "성인존은 <b>연령 확인 후</b> 입장"],
-      ["📸", "포토 월에 <b>AI 일러스트 10장</b> 공개"],
+      ["📸", "포토 월에 <b>AI 일러스트 15장</b> 공개"],
       ["🎈", "지금 <b>1,208명</b>이 놀이터에서 놀고 있어요"],
       ["📌", "스포일러 글에는 <b>표시</b> 부탁드려요"]
     ];
@@ -2025,6 +2242,13 @@ a{color:inherit;text-decoration:none}
       inner = '<div class="mo-arm"></div><div class="mo-disc"></div>' +
         '<span class="mo-note" style="left:30%;bottom:30px">♪</span>' +
         '<span class="mo-note" style="left:68%;bottom:24px;animation-delay:1.3s">♫</span>';
+    } else if (kind === "snow") {
+      inner = '<div class="mo-cal"><b>DECEMBER</b><em>12 · 01</em><i>FIRST SNOW</i></div>';
+      const flakes = ["❄", "✻", "❅", "✺", "❆"];
+      for (let i = 0; i < 18; i++) {
+        const fs = 9 + (i % 4) * 3;
+        inner += '<span class="mo-sn" style="left:' + ((i * 53) % 98) + '%;font-size:' + fs + 'px;animation-duration:' + (3.4 + ((i * 11) % 22) / 10).toFixed(2) + 's;animation-delay:' + (((i * 5) % 34) / 10).toFixed(1) + 's">' + flakes[i % flakes.length] + '</span>';
+      }
     } else if (kind === "chat") {
       const msgs = ["001 wak ㅋㅋㅋㅋ", "이 곡 진짜 미쳤다", "파트 배분 봐", "고음 미쳤음", "다 같이 불러요", "채팅 폭주 중"];
       inner = '<span class="mo-live"><i></i>LIVE</span><div class="mo-cbar">';

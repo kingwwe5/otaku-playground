@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9F1">
 <title>오타쿠 놀이터 · OTAKU PLAYGROUND</title>
-<meta name="description" content="애니·만화, 버튜버, 패션, 자유게시판, 19+ 성인존까지 — 공식 영상·움짤·포토가 어우러진 덕후 놀이터">
+<meta name="description" content="애니·만화, 버튜버, 패션, 자유게시판까지 — 공식 영상·움짤·포토가 어우러진 덕후 놀이터">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -128,8 +128,6 @@ a{color:inherit;text-decoration:none}
 .main-nav a:hover,.main-nav button:hover{color:var(--ink);background:#fff;transform:rotate(-1.5deg)}
 .main-nav .nav-free{color:var(--blue-deep)}
 .main-nav .nav-free:hover{background:var(--blue-soft)}
-.main-nav .nav-adult{color:var(--red)}
-.main-nav .nav-adult:hover{background:var(--red-soft)}
 .header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-left:auto}
 .icon-btn{
   width:40px;height:40px;border-radius:14px;border:1.5px solid var(--line-2);
@@ -245,9 +243,6 @@ a{color:inherit;text-decoration:none}
 .tab[data-cat="anime"][aria-selected="true"]{background:var(--coral-soft);border-color:#ffb3c4;color:var(--coral-deep)}
 .tab[data-cat="fashion"][aria-selected="true"]{background:var(--mint-soft);border-color:#9fe8d7;color:var(--mint-deep)}
 .tab[data-cat="free"][aria-selected="true"]{background:var(--blue-soft);border-color:#b7cdff;color:var(--blue-deep)}
-.tab[data-cat="adult"]{color:#c0564e}
-.tab[data-cat="adult"][aria-selected="true"]{background:var(--red-soft);border-color:#ffb9b1;color:#b32b21}
-.tab[data-cat="adult"] .lock{font-size:11px;opacity:.9}
 .search-box{
   position:relative;display:flex;align-items:center;gap:9px;min-width:258px;
   height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line-2);
@@ -317,7 +312,6 @@ a{color:inherit;text-decoration:none}
 }
 .post[data-cat="fashion"]{--cat:var(--mint);--cat-soft:var(--mint-soft)}
 .post[data-cat="free"]{--cat:var(--blue);--cat-soft:var(--blue-soft)}
-.post[data-cat="adult"]{--cat:var(--red);--cat-soft:var(--red-soft)}
 .post::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(420px 110px at 0% 0%,var(--cat-soft),transparent 68%);
@@ -335,7 +329,6 @@ a{color:inherit;text-decoration:none}
 .badge-anime{color:#d6294f;background:#ffe8ee;border:1.5px solid #ffc9d6}
 .badge-fashion{color:var(--mint-deep);background:var(--mint-soft);border:1.5px solid #afeadd}
 .badge-free{color:var(--blue-deep);background:var(--blue-soft);border:1.5px solid #c3d6ff}
-.badge-adult{color:#c22b22;background:var(--red-soft);border:1.5px solid #ffc2ba}
 .post-time{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.02em}
 .post-pin{margin-left:auto;font-family:var(--font-play);font-size:14px;line-height:1;color:#9a6200;
   background:#fff3c9;border:1.5px solid #f0d489;border-radius:8px;padding:4px 9px 5px;transform:rotate(2deg)}
@@ -407,19 +400,6 @@ a{color:inherit;text-decoration:none}
 }
 .comment-form input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,92,122,.12)}
 .comment-empty{font-size:12px;color:var(--muted-2);padding:4px 0 10px;font-family:var(--font-play);font-size:14px}
-
-/* locked (19+) card in 전체 feed */
-.post.locked .post-body{filter:blur(5px);user-select:none;opacity:.45}
-.post.locked h2{color:var(--muted)}
-.lock-veil{
-  position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:8px;background:rgba(255,250,243,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-  border-radius:inherit;text-align:center;padding:20px;
-}
-.lock-veil .ic{font-size:22px}
-.lock-veil b{font-size:14px;font-weight:900}
-.lock-veil span{font-size:11.5px;color:var(--muted)}
-.lock-veil .btn{margin-top:6px}
 
 /* empty state */
 .empty{
@@ -510,10 +490,6 @@ a{color:inherit;text-decoration:none}
 .postit ul{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.95;color:#5f4a12}
 .postit li::before{content:"✏️";margin-right:6px;font-size:10px}
 
-.notice-card{border-color:#ffd2cb;background:linear-gradient(160deg,#fff7f5,#ffece9);padding:15px 17px}
-.notice-card b{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900;color:#b32b21;margin-bottom:6px}
-.notice-card p{margin:0;font-size:11.5px;line-height:1.75;color:#8a5a54}
-
 /* =========================================================
    Modals / forms
    ========================================================= */
@@ -558,36 +534,10 @@ a{color:inherit;text-decoration:none}
 .modal-foot .btn{height:44px}
 .modal-foot .btn-primary{flex:1}
 
-/* 19+ gate */
-.gate-card{max-width:446px;text-align:center;overflow:hidden;background:#fffaf9;border-color:#ffd5cf}
-.gate-stripe{height:6px;background:repeating-linear-gradient(135deg,#f0453a 0 14px,#ffd9d3 14px 28px)}
-.gate-inner{padding:26px 24px 24px}
-.gate-icon{
-  width:60px;height:60px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;
-  background:var(--red-soft);border:1.5px solid #ffc2ba;font-size:25px;transform:rotate(-4deg);
-  box-shadow:0 5px 0 rgba(240,69,58,.16);
-}
-.gate-card h2{margin:0 0 8px;font-size:20px;font-weight:900;letter-spacing:-.04em}
-.gate-card .tag19{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
-  color:#b32b21;border:1.5px solid #ffc2ba;background:#fff;border-radius:7px;padding:3px 8px;margin-bottom:13px}
-.gate-card p{font-size:12.5px;color:var(--muted);line-height:1.85;margin:0 0 16px;text-align:left}
-.gate-card p b{color:#b32b21}
-.gate-list{text-align:left;margin:0 0 18px;padding:13px 15px;border-radius:14px;background:#fff;
+/* 안내 목록 (놀이터 수칙) */
+.rule-list{text-align:left;margin:0 0 18px;padding:13px 15px;border-radius:14px;background:#fff;
   border:1.5px dashed #f0ded6;font-size:11.5px;color:var(--muted);line-height:1.9;list-style:none}
-.gate-list li::before{content:"·";color:var(--coral);margin-right:6px;font-weight:900}
-.gate-check{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:13px 14px;border-radius:14px;
-  border:1.5px solid var(--line-2);background:#fffdf8;cursor:pointer;transition:.2s;margin-bottom:14px}
-.gate-check:hover{border-color:var(--coral)}
-.gate-check.checked{border-color:var(--coral);background:var(--coral-soft)}
-.gate-check input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:6px;
-  border:1.5px solid var(--line-2);margin:1px 0 0;flex:0 0 auto;display:grid;place-items:center;transition:.15s;cursor:pointer;background:#fff}
-.gate-check input:checked{background:var(--coral);border-color:var(--coral)}
-.gate-check input:checked::after{content:"✓";font-size:11px;color:#fff;font-weight:900;line-height:1}
-.gate-check span{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
-.gate-actions{display:flex;gap:8px}
-.gate-actions .btn{height:46px;flex:1}
-.btn-primary:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
-.gate-note{font-size:10.5px;color:var(--muted-2);margin-top:12px;line-height:1.65}
+.rule-list li::before{content:"·";color:var(--coral);margin-right:6px;font-weight:900}
 
 /* toasts */
 .toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;
@@ -621,7 +571,7 @@ a{color:inherit;text-decoration:none}
 
 /* =========================================================
    v0.3 — VTuber 카테고리 & 미디어 (사진·영상·움짤)
-   v0.5 — 12/2 정기 업데이트: 엣지러너 2·스텔라이브 4기·도리벤 마이키 마트·성인 안전리뷰
+   v0.5 — 12/2 정기 업데이트: 엣지러너 2·스텔라이브 4기·도리벤 마이키 마트
    ========================================================= */
 :root{
   --violet:#8b5cf6;
@@ -745,12 +695,6 @@ a{color:inherit;text-decoration:none}
 .mo-inline .mo-scene{height:132px}
 .mo-inline .mo-cap{display:flex;align-items:center;gap:7px;padding:8px 12px;font-size:10.8px;color:var(--muted-2);border-top:1.5px dashed var(--line);background:#fffdf8}
 .mo-inline .mo-cap b{color:var(--ink-2);font-weight:800;font-size:11px}
-/* 19+ 안전 아이콘 카드 */
-.safe-card{border:1.5px dashed #ffc2ba;border-radius:16px;padding:13px 15px;background:linear-gradient(150deg,#fff8f6,#fff1ee);display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px}
-.safe-card .sc-ic{width:38px;height:38px;border-radius:12px;background:#fff;border:1.5px solid #ffc9c1;display:grid;place-items:center;font-size:17px;flex:0 0 auto}
-.safe-card .sc-tx b{display:block;font-size:11.8px;font-weight:900;color:#b32b21;margin-bottom:3px}
-.safe-card .sc-tx span{font-size:10.8px;line-height:1.65;color:#8a5a54}
-
 /* ---------- 움짤 정류장 (CSS 루프 모션) ---------- */
 .motion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:13px}
 .mo-card{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(36,31,46,.04);transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -987,7 +931,6 @@ a{color:inherit;text-decoration:none}
       <a href="#voteCard">최애 월드컵</a>
       <a href="#tagCard">인기 태그</a>
       <button type="button" id="navGuide">놀이터 수칙</button>
-      <button type="button" class="nav-adult" id="navAdult">🔞 19+ 성인존</button>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" type="button" id="searchJump" aria-label="검색으로 이동">
@@ -1118,7 +1061,6 @@ a{color:inherit;text-decoration:none}
         <button class="tab" role="tab" data-cat="vtuber" aria-selected="false">🎤 버튜버 <span class="cnt" data-count="vtuber">0</span></button>
         <button class="tab" role="tab" data-cat="fashion" aria-selected="false">패션 <span class="cnt" data-count="fashion">0</span></button>
         <button class="tab" role="tab" data-cat="free" aria-selected="false">자유게시판 <span class="cnt" data-count="free">0</span></button>
-        <button class="tab" role="tab" data-cat="adult" aria-selected="false"><span class="lock">🔒</span> 19+ <span class="cnt" data-count="adult">0</span></button>
       </div>
       <label class="search-box">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1207,13 +1149,8 @@ a{color:inherit;text-decoration:none}
       <ul>
         <li>스포는 맨 앞에 살짝 알려주기</li>
         <li>취향은 존중, 비방은 사양</li>
-        <li>19+는 인증하고 조용히 입장</li>
+        <li>남의 이야기는 함부로 꺼내지 않기</li>
       </ul>
-    </section>
-
-    <section class="card notice-card">
-      <b>🔞 19+ 성인존 안내</b>
-      <p>연령 확인 후에만 열립니다. 노골적 이미지·영상은 게시 불가, 텍스트 리뷰와 정보 공유만 허용돼요.</p>
     </section>
 
     <section class="card media-pick" aria-label="이번 주 미디어 픽">
@@ -1241,10 +1178,9 @@ a{color:inherit;text-decoration:none}
     <div class="foot-right">
       <div class="foot-links">
         <button type="button" id="footGuide">놀이터 수칙</button>
-        <button type="button" id="footAdult">19+ 성인존</button>
         <button type="button" id="footReset">데모 데이터 초기화</button>
       </div>
-      <div class="foot-note">PROTOTYPE v0.5 · LOCAL STORAGE · NO BUILD TOOLS</div>
+      <div class="foot-note">PROTOTYPE v0.5.3 · LOCAL STORAGE · NO BUILD TOOLS</div>
     </div>
   </div>
 </footer>
@@ -1268,7 +1204,6 @@ a{color:inherit;text-decoration:none}
             <option value="vtuber">버튜버 (라이브 · 커버곡 · 클립)</option>
             <option value="fashion">패션</option>
             <option value="free">자유게시판 (일상 수다 · 덕질 썰 · TMI)</option>
-            <option value="adult">19+ 성인 (텍스트 리뷰)</option>
           </select>
           <div class="err">카테고리를 골라주세요.</div>
         </div>
@@ -1284,7 +1219,7 @@ a{color:inherit;text-decoration:none}
         </div>
         <div class="field" id="fBody">
           <label for="wBody">본문 <span class="req">*</span></label>
-          <textarea id="wBody" maxlength="800" placeholder="스포일러는 맨 위에 살짝 알려주세요. 19+는 노골적 묘사 없이 리뷰·정보만! 아무 말이나 좋아요, 여기는 놀이터니까."></textarea>
+          <textarea id="wBody" maxlength="800" placeholder="스포일러는 맨 위에 살짝 알려주세요. 아무 말이나 좋아요, 여기는 놀이터니까."></textarea>
           <div class="err">본문을 5자 이상 적어주세요.</div>
         </div>
         <div class="field media-field" id="fMedia">
@@ -1312,34 +1247,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- ================= 19+ GATE ================= -->
-<div class="modal" id="gateModal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="modal-card gate-card">
-    <div class="gate-stripe"></div>
-    <div class="gate-inner">
-      <div class="gate-icon" aria-hidden="true">🔞</div>
-      <span class="tag19">19+ AGE VERIFICATION</span>
-      <h2 id="gateTitle">잠깐! 여기부터 성인 구역이에요</h2>
-      <p>지금 열려는 공간은 <b>만 19세 이상</b> 이용자를 위한 성인 카테고리입니다. 일본 AV 등 성인 콘텐츠의 <b>품번·배우 리뷰와 추천</b>을 텍스트로 다룹니다. 장난은 좋아하지만, 이 문은 장난으로 열 수 없어요.</p>
-      <ul class="gate-list">
-        <li>노골적 이미지·영상은 게시할 수 없습니다.</li>
-        <li>불법 촬영물, 미성년자 관련 콘텐츠는 절대 금지입니다.</li>
-        <li>실제 인물에 대한 비방·신상 공개는 제재 대상입니다.</li>
-        <li>연령 확인 기록은 이 세션에만 유지됩니다.</li>
-      </ul>
-      <label class="gate-check" id="gateCheckWrap">
-        <input type="checkbox" id="gateCheck">
-        <span>본인은 만 19세 이상이며, 위 내용을 확인하고 성인 콘텐츠 열람에 동의합니다.</span>
-      </label>
-      <div class="gate-actions">
-        <button class="btn btn-ghost" type="button" id="gateCancel">돌아가기</button>
-        <button class="btn btn-primary" type="button" id="gateEnter" disabled>확인하고 입장</button>
-      </div>
-      <div class="gate-note">미성년자는 입장할 수 없습니다. 허위 확인 시 이용이 제한될 수 있습니다.</div>
-    </div>
-  </div>
-</div>
-
 <!-- ================= GUIDE MODAL ================= -->
 <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="modal-card">
@@ -1351,11 +1258,10 @@ a{color:inherit;text-decoration:none}
       <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <ul class="gate-list" style="margin-bottom:0">
+      <ul class="rule-list" style="margin-bottom:0">
         <li>스포일러가 있는 글은 제목이나 첫 줄에 표시해 주세요.</li>
         <li>작품·아이돌 비방보다는 취향 존중. "나는 별로"는 되지만 "너는 이상해"는 안 돼요.</li>
         <li>자유게시판은 아무 말이나 좋아요. 단, 남의 이야기는 함부로 꺼내지 않기.</li>
-        <li>19+ 카테고리는 만 19세 이상만 열람하며, 텍스트 리뷰만 허용됩니다.</li>
         <li>불법 촬영물·음란물·미성년자 관련 콘텐츠는 게시 즉시 삭제 및 영구 제재됩니다.</li>
         <li>광고·도배·거래 유도 글은 예고 없이 정리될 수 있어요.</li>
       </ul>
@@ -1451,9 +1357,9 @@ a{color:inherit;text-decoration:none}
      ========================================================= */
   const KEY = "otaku-playground:v2";
   const STATE_V = 5;
-  const CAT_LABEL = { all: "전체", anime: "애니 · 만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
-  const CAT_BADGE = { anime: "애니·만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판", adult: "19+ 성인" };
-  const MODE_LABEL = { all: "ALL", anime: "ANIME", vtuber: "VTUBER", fashion: "FASHION", free: "FREE TALK", adult: "19+" };
+  const CAT_LABEL = { all: "전체", anime: "애니 · 만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판" };
+  const CAT_BADGE = { anime: "애니·만화", vtuber: "버튜버", fashion: "패션", free: "자유게시판" };
+  const MODE_LABEL = { all: "ALL", anime: "ANIME", vtuber: "VTUBER", fashion: "FASHION", free: "FREE TALK" };
 
   const now = Date.now();
   const mins = (m) => new Date(now - m * MIN).toISOString();
@@ -1690,42 +1596,6 @@ a{color:inherit;text-decoration:none}
       media: { type: "motion", kind: "pixel", title: "픽셀 댄스 파티", tag: "BEAT" },
       comments: []
     },
-    {
-      id: "ad2", cat: "adult", author: "성인존지기", avatar: "성", av: 4,
-      title: "[트렌드] 2026 상반기, '스토리형' 작품이 대세인 이유",
-      body: "최근 화제작들을 보면 자극적인 구성보다 인물의 서사와 감정선으로 승부하는 쪽이 늘었습니다. 리뷰도 '무엇을 보여줬나'보다 '어떤 감정을 남겼나'로 옮겨가는 중이에요.\n\n이 게시판은 그런 관찰을 적는 곳입니다. 노골적 묘사 없이, 작품성 위주로.",
-      tags: ["트렌드", "리뷰법", "성인존"],
-      createdAt: mins(90), likes: 74, liked: false,
-      media: { type: "safe", icon: "📈", label: "트렌드 리포트", text: "스토리 · 연출 · 러닝타임 구성 중심의 텍스트 리뷰만 게시합니다." },
-      comments: []
-    },
-    {
-      id: "ad3", cat: "adult", author: "연출관찰자", avatar: "연", av: 2,
-      title: "[연출 노트] 조명·색보정·러닝타임 — 좋은 작품을 구분하는 세 기준",
-      body: "같은 장면도 조명을 어디에 두느냐로 전혀 다르게 읽힙니다. 색보정이 차분한 작품은 대체로 서사도 차분합니다.\n\n세 번째는 러닝타임 구성이에요. 중반부가 늘어지는 작품은 후반 몰입이 무너지기 쉬워요. 이 세 가지만 봐도 리뷰가 달라집니다.",
-      tags: ["연출", "조명", "리뷰법"],
-      createdAt: mins(410), likes: 58, liked: false,
-      media: { type: "safe", icon: "🎥", label: "연출 관찰 노트", text: "작품의 조명·색감·편집 리듬을 텍스트로만 정리합니다." },
-      comments: []
-    },
-    {
-      id: "ad4", cat: "adult", author: "취향탐구", avatar: "취", av: 2,
-      title: "[인터뷰 읽기] 배우 프로필과 필모부터 보는 습관",
-      body: "작품을 고를 때 배우의 필모를 먼저 보는 습관이 생겼습니다. 어떤 장르를 오래 했는지 보이면 취향이 빨리 정리돼요.\n\n비방 없이, 작품 단위로만 이야기합시다. 배우 이름은 존중해서 표기해 주세요.",
-      tags: ["인터뷰", "프로필", "수다"],
-      createdAt: mins(880), likes: 44, liked: false,
-      media: { type: "safe", icon: "🎤", label: "인터뷰 · 프로필", text: "실제 인물에 대한 비방·신상 공개는 제재 대상입니다." },
-      comments: []
-    },
-    {
-      id: "ad5", cat: "adult", author: "야간감상", avatar: "야", av: 1,
-      title: "[안전 가이드] 심야 감상 루틴 — 볼륨·휴식·기록",
-      body: "밤에 오래 보면 다음 날이 망가집니다. 저는 40분마다 5분씩 끊고, 볼륨은 최대의 60%로 고정합니다.\n\n그리고 본 작품은 한 줄 기록을 남깁니다. 나중에 취향이 정리되고, 무엇보다 기억이 남아요.",
-      tags: ["가이드", "심야", "습관"],
-      createdAt: mins(1400), likes: 37, liked: false,
-      media: { type: "safe", icon: "🌙", label: "안전 감상 가이드", text: "미성년자 관련 콘텐츠·불법 촬영물은 게시 즉시 제재됩니다." },
-      comments: []
-    }
   ];
 
   // 2026-12-02(수) 정기 업데이트 — 오늘 새로 올린 글 (v0.5)
@@ -1821,17 +1691,6 @@ a{color:inherit;text-decoration:none}
         { author: "퇴근러", avatar: "퇴", av: 3, text: "선생님 혹시 제 머릿속을 복사해 가셨습니까 ㅋㅋㅋ 완벽한 계획", createdAt: mins(12) }
       ]
     },
-    {
-      id: "ad8", cat: "adult", author: "연출노트", avatar: "연", av: 2,
-      title: "[안전 리뷰] 12월 다크 판타지 성인극 — 조명 톤과 공간 설계 관찰",
-      body: "자극적인 묘사 대신 '세계관의 폐쇄성'을 어떻게 시각화했는지에 주목했습니다.\n\n안개 낀 고딕 성채 내부를 배경으로, 촛불의 노란 빛과 밤하늘의 짙은 네이비 톤을 대비시켜 등장인물들의 심리적 고립감을 극대화한 연출이 인상적입니다. 대사를 최소화하고 현악기 사운드로 긴장감을 조율하는 후반 15분 구성이 수작입니다.\n\n* 작품 정보와 서사적 장치만 분석하며, 노골적 표현이나 비방은 일절 배제합니다.",
-      tags: ["성인서사", "연출분석", "다크판타지", "안전리뷰"],
-      createdAt: mins(80), likes: 82, liked: false,
-      media: { type: "safe", icon: "🕯️", label: "서사 연출 관찰", text: "건전한 비평과 공간 설계 분석 중심의 안전 텍스트 카드입니다." },
-      comments: [
-        { author: "성인존지기", avatar: "성", av: 4, text: "조명 대비와 음악 활용을 짚어주신 분석이 아주 훌륭합니다.", createdAt: mins(55) }
-      ]
-    }
   ];
   const SEED_POSTS = [
     {
@@ -1897,22 +1756,6 @@ a{color:inherit;text-decoration:none}
       comments: [{ author: "무한도전덕후", avatar: "무", av: 1, text: "10년이면 진짜 가족이죠…", createdAt: mins(200) }]
     },
     {
-      id: "p5", cat: "adult", author: "성인존지기", avatar: "성", av: 4,
-      title: "[가이드] 19+ 게시판, 이렇게 쓰면 안전합니다",
-      body: "성인존은 '정보 공유' 공간입니다. 품번은 앞자리만 남기고 마스킹, 배우 이름은 존중해서 표기, 노골적 묘사는 금지.\n\n리뷰는 연출·조명·구도·러닝타임 같은 관찰 위주로 쓰면 됩니다. 이렇게 쓰면 검색 노출도 안전하고, 나중에 본인 기록도 깔끔하게 남아요.",
-      tags: ["가이드", "품번리뷰", "성인존"],
-      createdAt: mins(40), likes: 88, liked: false,
-      comments: [{ author: "취향탐구", avatar: "취", av: 2, text: "마스킹 규칙 명확해서 좋네요. 잘 지키겠습니다", createdAt: mins(18) }]
-    },
-    {
-      id: "p6", cat: "adult", author: "취향탐구", avatar: "취", av: 2,
-      title: "2025년작 연출 좋았던 3편 (스포 없이)",
-      body: "배우보다 '연출'로 고른 3편입니다. 1편은 조명이, 2편은 카메라 워킹이, 3편은 러닝타임 구성이 좋았어요.\n\n품번은 마스킹해서 남깁니다: AB●●-### / SS●●-### / MI●●-###. 자세한 감상은 댓글로.",
-      tags: ["추천", "연출", "2025작"],
-      createdAt: mins(320), likes: 61, liked: false,
-      comments: []
-    },
-    {
       id: "p7", cat: "fashion", author: "스트릿봇", avatar: "스", av: 4,
       title: "오버핏 셔츠 하나로 5일 버티기 (실사용 인증)",
       body: "월요일은 아우터로, 화요일은 단독으로, 수요일은 허리 묶고, 목요일은 니트 위에, 금요일은 오픈해서. 같은 셔츠인데 아무도 모릅니다.\n\n핵심은 색이에요. 무채색 오버핏이면 뭐랑 입어도 이질감이 없어요.",
@@ -1942,14 +1785,6 @@ a{color:inherit;text-decoration:none}
       body: "애니 12화 분량을 원작 3권에 맞춘 게 오히려 좋았어요. 컷 한 장 한 장이 아쉽지 않게 들어갔고, 생략한 에피소드도 납득됩니다.\n\n반대로 애니 오리지널 결말은 호불호 갈릴 듯. 저는 좋았습니다.",
       tags: ["원작비교", "리뷰", "2026신작"],
       createdAt: mins(880), likes: 46, liked: false,
-      comments: []
-    },
-    {
-      id: "p11", cat: "adult", author: "야간감상", avatar: "야", av: 1,
-      title: "배우 취향 정리: ○○파 vs △△파, 당신은?",
-      body: "저는 연기 톤이 차분한 쪽을 좋아합니다. 과하게 연출된 신보다 리액션이 자연스러운 쪽이 오래 봐도 피로하지 않더라고요.\n\n배우 이름은 이니셜로만 남깁니다. 특정 배우 비방은 삼가 주세요.",
-      tags: ["배우", "취향", "수다"],
-      createdAt: mins(1200), likes: 39, liked: false,
       comments: []
     }
   ];
@@ -2027,7 +1862,6 @@ a{color:inherit;text-decoration:none}
     { name: "커버곡", n: 1284, heat: 6 },
     { name: "명작정주행", n: 1502, heat: 6 },
     { name: "홀로라이브", n: 1197, heat: 5 },
-    { name: "품번리뷰", n: 1188, heat: 5 },
     { name: "코디", n: 940, heat: 4 },
     { name: "힐링", n: 812, heat: 4 },
     { name: "하이큐", n: 760, heat: 5 },
@@ -2060,7 +1894,7 @@ a{color:inherit;text-decoration:none}
       // v2·v3·v4 → v5 : 방문자가 쓴 글·댓글·투표는 살리고, 12/2 새 시드 글과 월드컵 라운드를 더한다
       if (data && (data.v === 2 || data.v === 3 || data.v === 4) && Array.isArray(data.posts)) {
         const fresh = freshState();
-        const mine = data.posts.filter((p) => p && /^u/.test(p.id));
+        const mine = data.posts.filter((p) => p && /^u/.test(p.id) && CAT_LABEL[p.cat]);
         const oldPick = data.vote && Array.isArray(data.vote.myPick) ? data.vote.myPick : [];
         fresh.posts = mine.concat(fresh.posts);
         fresh.vote.myPick = fresh.vote.myPick.map((z, i) => (oldPick[i] === undefined ? null : oldPick[i]));
@@ -2079,7 +1913,7 @@ a{color:inherit;text-decoration:none}
           myPick: ROUNDS.map((r, i) => (oldPick[i] === undefined ? null : oldPick[i]))
         };
       }
-      data.posts = data.posts.filter((p) => p && p.id && p.cat);
+      data.posts = data.posts.filter((p) => p && p.id && CAT_LABEL[p.cat]);
       return data;
     } catch (e) {
       return freshState();
@@ -2094,23 +1928,12 @@ a{color:inherit;text-decoration:none}
   let state = load();
 
   /* =========================================================
-     Session flags (19+ verification)
-     ========================================================= */
-  let verified = false;
-  try { verified = sessionStorage.getItem(KEY + ":adult") === "1"; } catch (e) { verified = false; }
-  function setVerified(v) {
-    verified = v;
-    try { sessionStorage.setItem(KEY + ":adult", v ? "1" : "0"); } catch (e) {}
-  }
-
-  /* =========================================================
      View state
      ========================================================= */
   let activeCat = "all";
   let activeTags = [];
   let query = "";
   let sort = "new";
-  let gateTarget = "tab"; // tab | write | stay
 
   /* =========================================================
      Ticker
@@ -2125,7 +1948,6 @@ a{color:inherit;text-decoration:none}
       ["❄️", "움짤 정류장에 <b>첫눈 루프</b> 추가"],
       ["💬", "자유게시판에 <b>새벽 썰</b> 올라오는 중"],
       ["🛍️", "아메카지 코디 글이 <b>실시간 1위</b>"],
-      ["🔞", "성인존은 <b>연령 확인 후</b> 입장"],
       ["📸", "포토 월에 <b>AI 일러스트 15장</b> 공개"],
       ["🎈", "지금 <b>1,208명</b>이 놀이터에서 놀고 있어요"],
       ["📌", "스포일러 글에는 <b>표시</b> 부탁드려요"]
@@ -2370,15 +2192,10 @@ a{color:inherit;text-decoration:none}
   }
 
   function setCat(cat) {
-    activeCat = cat;
-    $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.cat === cat)));
-    $("#feedMode").textContent = MODE_LABEL[cat] || CAT_LABEL[cat];
+    activeCat = CAT_LABEL[cat] ? cat : "all";
+    $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.cat === activeCat)));
+    $("#feedMode").textContent = MODE_LABEL[activeCat] || CAT_LABEL[activeCat];
     render();
-  }
-
-  function requestAdult(thenCat) {
-    gateTarget = thenCat || "tab";
-    openGate();
   }
 
   /* =========================================================
@@ -2422,15 +2239,10 @@ a{color:inherit;text-decoration:none}
       return '<div class="post-media"><div class="mo-inline">' + motionScene(m.kind || "bob") +
         '<div class="mo-cap"><b>' + esc(m.title || "움짤") + '</b><span>· CSS 루프 모션 · ' + esc(m.tag || "LOOP") + '</span></div></div></div>';
     }
-    if (m.type === "safe") {
-      return '<div class="post-media"><div class="safe-card"><span class="sc-ic">' + esc(m.icon || "🔞") + '</span>' +
-        '<div class="sc-tx"><b>' + esc(m.label || "안전 카드") + '</b><span>' + esc(m.text || "") + '</span></div></div></div>';
-    }
     return "";
   }
 
   function postHTML(p) {
-    const locked = p.cat === "adult" && !verified;
     const tags = (p.tags || []).map((t) =>
       '<button class="ptag" type="button" data-tag="' + esc(t) + '">#' + esc(t) + "</button>").join("");
     const comments = p.comments || [];
@@ -2440,9 +2252,9 @@ a{color:inherit;text-decoration:none}
         '<div class="comment-bubble"><div class="comment-head"><b>' + esc(c.author) + "</b><span>" + timeAgo(c.createdAt) + "</span></div>" +
         "<p>" + esc(c.text) + "</p></div></div>").join("")
       : '<div class="comment-empty">아직 아무도 없어요. 첫 덕담을 남겨보세요 ✍️</div>';
-    const icon = p.cat === "adult" ? "🔞 " : p.cat === "free" ? "💬 " : p.cat === "vtuber" ? "🎤 " : "";
+    const icon = p.cat === "free" ? "💬 " : p.cat === "vtuber" ? "🎤 " : "";
 
-    return '<article class="post' + (locked ? " locked" : "") + '" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '">' +
+    return '<article class="post" data-id="' + esc(p.id) + '" data-cat="' + esc(p.cat) + '">' +
       '<div class="post-top">' +
         '<span class="badge badge-' + esc(p.cat) + '">' + icon + esc(CAT_BADGE[p.cat] || p.cat) + "</span>" +
         '<span class="post-time">' + timeAgo(p.createdAt) + "</span>" +
@@ -2475,9 +2287,6 @@ a{color:inherit;text-decoration:none}
           '<button class="btn btn-primary btn-sm" type="submit">등록</button>' +
         "</form>" +
       "</div>" +
-      (locked ? '<div class="lock-veil"><span class="ic">🔒</span><b>19+ 게시글입니다</b>' +
-        "<span>연령 확인 후 열람할 수 있어요.</span>" +
-        '<button class="btn btn-primary btn-sm" type="button" data-unlock>연령 확인하고 볼래요</button></div>' : "") +
     "</article>";
   }
 
@@ -2525,11 +2334,6 @@ a{color:inherit;text-decoration:none}
     const id = article.dataset.id;
     const post = state.posts.find((p) => p.id === id);
     if (!post) return;
-
-    const unlock = e.target.closest("[data-unlock]");
-    if (unlock) { requestAdult("stay"); return; }
-
-    if (post.cat === "adult" && !verified) { requestAdult("stay"); return; }
 
     if (e.target.closest("[data-expand]")) {
       article.classList.toggle("expanded");
@@ -2632,7 +2436,6 @@ a{color:inherit;text-decoration:none}
     tab.addEventListener("click", function () {
       const cat = tab.dataset.cat;
       if (cat === activeCat) return;
-      if (cat === "adult" && !verified) { requestAdult("tab"); return; }
       setCat(cat);
     });
   });
@@ -2641,7 +2444,6 @@ a{color:inherit;text-decoration:none}
   $$("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", function () {
       const cat = btn.dataset.jump;
-      if (cat === "adult" && !verified) { requestAdult("tab"); return; }
       setCat(cat);
       const target = $("#feed");
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2814,12 +2616,6 @@ a{color:inherit;text-decoration:none}
   function closeModal(m) {
     m.classList.remove("open");
     if (!$(".modal.open")) document.body.style.overflow = "";
-    if (m.id === "gateModal") {
-      $("#gateCheck").checked = false;
-      $("#gateCheckWrap").classList.remove("checked");
-      $("#gateEnter").disabled = true;
-      gateTarget = "tab";
-    }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
   $$(".modal").forEach((m) => {
@@ -2937,17 +2733,8 @@ a{color:inherit;text-decoration:none}
     mark("#fBody", body.length >= 5);
     if (!ok) return;
 
-    if (cat === "adult" && !verified) {
-      pendingDraft = { cat: cat, title: title, tagsRaw: tagsRaw, body: body, media: media };
-      gateTarget = "write";
-      closeModal(writeModal);
-      openGate();
-      return;
-    }
     commitPost(cat, title, tagsRaw, body, media);
   });
-
-  let pendingDraft = null;
 
   function commitPost(cat, title, tagsRaw, body, media) {
     const tags = tagsRaw.split(/[,\n]/).map((t) => t.trim().replace(/^#/, "")).filter(Boolean).slice(0, 5);
@@ -2999,50 +2786,7 @@ a{color:inherit;text-decoration:none}
         setTimeout(() => { el.style.borderColor = ""; el.style.boxShadow = ""; }, 1700);
       }
     }, 120);
-    pendingDraft = null;
   }
-
-  /* --- 19+ gate --- */
-  const gateModal = $("#gateModal");
-  function openGate() { openModal(gateModal); }
-  $("#gateCheck").addEventListener("change", function () {
-    $("#gateCheckWrap").classList.toggle("checked", this.checked);
-    $("#gateEnter").disabled = !this.checked;
-  });
-  $("#gateCancel").addEventListener("click", function () {
-    closeModal(gateModal);
-    pendingDraft = null;
-    gateTarget = "tab";
-  });
-  $("#gateEnter").addEventListener("click", function () {
-    if (!$("#gateCheck").checked) return;
-    setVerified(true);
-    const wasWrite = gateTarget === "write";
-    closeModal(gateModal);
-    if (wasWrite && pendingDraft) {
-      const d = pendingDraft;
-      pendingDraft = null;
-      commitPost(d.cat, d.title, d.tagsRaw, d.body, d.media);
-      toast("성인 인증 완료 · 19+ 카테고리에 등록했어요 🤫");
-      return;
-    }
-    setCat("adult");
-    toast("성인 인증 완료 · 19+ 성인존 입장 🤫");
-    gateTarget = "tab";
-    setTimeout(function () {
-      const target = $("#feed");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 140);
-  });
-
-  $("#navAdult").addEventListener("click", function () {
-    if (verified) { setCat("adult"); $("#feed").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    else requestAdult("tab");
-  });
-  $("#footAdult").addEventListener("click", function () {
-    if (verified) { setCat("adult"); }
-    else requestAdult("tab");
-  });
 
   /* --- guide --- */
   const guideModal = $("#guideModal");
@@ -3055,7 +2799,6 @@ a{color:inherit;text-decoration:none}
     if (!window.confirm("데모 데이터를 초기화할까요? 작성한 글·댓글·투표가 모두 사라집니다.")) return;
     state = freshState();
     try { localStorage.removeItem(KEY); } catch (e) {}
-    setVerified(false);
     activeCat = "all"; activeTags = []; query = ""; sort = "new";
     searchInput.value = "";
     $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.cat === "all")));
